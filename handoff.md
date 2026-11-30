@@ -183,7 +183,7 @@ python -m evaluation.feedback --gold <该批反馈参考子集.jsonl> --predicti
 
 ## 8. 接手时先做什么
 
-C 模型已训练并验证重载。复算上一轮结果需要核对包里的参考答案、原始预测和仓库评测程序。补测已确定由 2 号让 A/B/C 各跑 100 篇评分、30 篇反馈、30 篇纠错，5 号运行三项自动评测，6 号组织匿名 AI 裁判评反馈。网页暂定接入 C。见 [最终补测分工](docs/member5/experiment-plan.md#最终补测分工)。
+C 模型已训练并验证重载。复算上一轮结果需要核对包里的参考答案、原始预测和仓库评测程序。2 号已交付 A/B/C 的固定 160 题补测预测，5 号已完成三项自动评测。评分和反馈用测试集，纠错用验证集。反馈内容由 6 号组织匿名 AI 裁判评价。见 [11 月 30 日自动评测汇总](docs/member5/abc-followup-results-20261130.md)。网页暂定接入 C。见 [最终补测分工](docs/member5/experiment-plan.md#最终补测分工)。
 
 ## 9. 模型和 Windows 环境：迁移时容易弄错的地方
 
@@ -207,7 +207,7 @@ Mac 实际 Git 仓库为 `/Users/liljm/Desktop/璞玉计划/PuYu`。以仓库根
 
 2026-11-26 已同步 GitHub main 至 `8020036`，其中包含评测代码。
 
-**评测程序可从 main 获取。** 复跑需要另外取得 6 号的核对包，按下表核对材料。
+**评测程序和 B/C 适配器可从仓库获取。** 复算 160 题补测还需取得 2 号交付的预测。按 [样本清单](evaluation/samples/abc-followup-20261126/README.md) 导出参考答案，再使用评测程序。
 
 | 必需材料 | Mac来源/仓库相对路径 | 用途 |
 |---|---|---|
@@ -217,7 +217,7 @@ Mac 实际 Git 仓库为 `/Users/liljm/Desktop/璞玉计划/PuYu`。以仓库根
 | 历史 20 条验证集复测 | `results/runs/member4_B_validation_smoke_20261120_qwen3_tuned/` | 原件、分任务输入/参考、报告、manifest |
 | 代码审查材料 | `results/runs/member4_training_review_20261119/` | 两版附件副本、inference.py、复现证据、检查报告与修订版复核 |
 | 最新4号训练/推理代码 | 需要4号确认是否还有更新；不要覆盖混淆旧版 | Windows实际训练依据 |
-| A 官方权重与 B/C 适配器 | A 为官方 Qwen3-1.7B；核对包 `models/B/` 和 `models/C/` | 加载模型，复现生成 |
+| A 官方权重与 B/C 适配器 | A 为官方 Qwen3-1.7B；B/C 通过 [仓库 Git LFS 模型目录](models/README.md) 获取 | 加载模型，复现生成 |
 | C 训练数据、日志及抽样评测 | 核对包 `C-data-audit/`、`C-training/`、`ABC-comparison/` | 验收和复算实验 |
 | 工作与交接记录 | `docs/member5/`、`docs/member2/task-handoff.md`、开发手册、反馈交接说明 | 实验约定与历史，旧模型描述以本次用户决定为准 |
 
