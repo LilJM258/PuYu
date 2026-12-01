@@ -6,6 +6,8 @@ C 的训练依赖版本另存于 `requirements-training-qlora.txt`。本机实�
 
 `c-data-audit.json` 是训练前的数据检查快照，其中 `training_performed=false` 只表示审计程序本身没有训练。正式训练是否完成，以 `C-training/completion.json`、步数和权重校验记录为准。
 
+> 本页说明 11 月 26 日首轮抽样的复现流程。11 月 30 日固定 160 题使用单独的样本清单和运行记录，指标见 [补测自动评测汇总](abc-followup-results-20261130.md)。
+
 ## 本轮范围
 
 - A：官方 Qwen3-1.7B；B：4 号交付的 Adapter；C：从同一官方模型独立训练 1500 步的 Adapter。

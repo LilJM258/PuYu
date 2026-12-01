@@ -40,7 +40,7 @@ essay-review/
 | **3 号** | 数据合成与筛选 | 教师 API 调用、Prompt 设计、生成与质量筛选 |
 | **4 号** | 基线模型训练 | 环境适配、QLoRA 训练、模型 B 调试与显存优化 |
 | **5 号** | 知识蒸馏与自动评测 | C 训练验收、实验设计、MAE/RMSE/QWK 等自动评测 |
-| **6 号** | Web 与人工评测 | Gradio 界面开发、结构化报告展示、系统测试与人工评价 |
+| **6 号** | Web 与反馈内容评审 | Gradio、系统测试和匿名 AI 裁判评测 |
 
 ## 🛠️ Git 协作规范（所有人必读）
 
@@ -56,9 +56,9 @@ essay-review/
 
 ## 教师反馈格式更新（2026-11-03）
 
-新合成数据统一模仿 LEAF：`{"feedback":"一段英文反馈"}`，任务指令与 LEAF 一致。新配置为 `configs/deepseek_leaf.json` / `configs/teacher.leaf.example.json`，见 [合成模块说明](synthesis/README.md)。C 使用基础格式合格的教师反馈。人工反馈评价仍按原分工开展。旧细粒度批次保留为历史版本，不直接混入新训练。
+新合成数据统一模仿 LEAF：`{"feedback":"一段英文反馈"}`，任务指令与 LEAF 一致。新配置为 `configs/deepseek_leaf.json` / `configs/teacher.leaf.example.json`，见 [合成模块说明](synthesis/README.md)。C 使用基础格式合格的教师反馈。本轮反馈内容质量由 6 号组织匿名 AI 裁判评测。旧细粒度批次保留为历史版本，不直接混入新训练。
 
-训练/评测讨论见 [5 号实验方案](docs/member5/experiment-plan.md) 和 [混合方案](docs/member5/data-mixing-plan.md)。Web和桌面支持共享模拟接口及真实本地模型B三任务报告；展示层协议与教师训练标签分开。C的独立训练和抽样自动评测已完成，进度见评测摘要。
+训练与评测见 [5 号实验方案](docs/member5/experiment-plan.md) 和 [混合方案](docs/member5/data-mixing-plan.md)。当前 Web 和桌面已支持本地模型 B 及共享模拟接口。项目网页的演示模型仍按此前安排暂定 C，由 6 号负责接入，1 号协调和验收。
 
 ## 三任务评测（2026-11-09 开发，2026-11-20 交付功能分支）
 
@@ -66,15 +66,17 @@ essay-review/
 
 ## 2 号新增交接任务（2026-11-11）
 
-5 号已把三项实现工作交给 2 号，优先顺序为：C 数据混合程序 → 批量推理程序 → 有评测结果后制作图表并整理数据。5 号保留实验设计、预算/采样口径确认、统一评测、C 训练验收与结果解释；3 号继续负责教师反馈生成与筛选。详细交付要求和合成数据可见进度见 [2 号交接单](docs/member2/task-handoff.md)。6 号已协助完成 C 的数据检查、正式训练和 A/B/C 抽样自动评测。权重通过核对包交付，当前 main 含评测代码。见 [评测与模型交付摘要](docs/member5/evaluation-status.md)。
+5 号已把三项实现工作交给 2 号，优先顺序为：C 数据混合程序 → 批量推理程序 → 有评测结果后制作图表并整理数据。5 号保留实验设计、预算/采样口径确认、统一评测、C 训练验收与结果解释；3 号继续负责教师反馈生成与筛选。详细交付要求和合成数据可见进度见 [2 号交接单](docs/member2/task-handoff.md)。6 号已协助完成 C 的数据检查、正式训练和 A/B/C 抽样自动评测。B/C 适配器已通过 Git LFS 纳入仓库。见 [评测与模型交付摘要](docs/member5/evaluation-status.md)。
+
+固定 160 题补测的自动评测已完成。A/B/C 各做 100 篇评分、30 篇反馈、30 篇纠错，其中纠错为验证集补测。6 号的反馈内容评审另行汇总。见 [自动评测结果](docs/member5/abc-followup-results-20261130.md)。
 
 ## 当前代码入口与取得方式（2026-11-26）
 
-GitHub main 在 `8020036` 已包含三任务评测工具。复跑 6 号的实验另需取得模型适配器、原始预测和训练日志。
+GitHub main 包含三任务评测工具。重跑生成时按 [模型目录](models/README.md) 准备官方基础模型和 B/C 适配器。
 
 - `train_qlora.py`：main 带入的 Qwen3 训练入口，默认长度512；正式使用前核查过滤后各任务数量、实际训练batch的labels及启动参数。
 - 根目录 `inference.py`：复用Qwen3加载与生成函数，已修正`--limit=-1`漏样本；默认仍读取test。验证及可续跑同条件比较使用`scripts/run_abc_evaluation.py`，显式冻结输入、版本和样本范围。
 - `balance_data.py`：对原始评分分布做删减/复制的重采样脚本，**不是**2号的教师数据混合程序；其输出与原始数据版本、采样倍数须单独记录。
 - `inference/model_pipeline.py`：当前Qwen3三任务本地接入口，支持B Adapter、任务校验、耗时和独立GPU进程；机器路径使用被Git忽略的本机配置。
 
-跨电脑使用时，从 6 号的核对包获取权重和逐条运行记录，仓库提供 [不含作文原文的评测摘要](docs/member5/evaluation-status.md)。
+跨电脑使用时，从团队交付包取得逐条运行记录，仓库提供 [不含作文原文的评测摘要](docs/member5/evaluation-status.md)。
