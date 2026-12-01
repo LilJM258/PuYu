@@ -1,8 +1,8 @@
 # PuYu 作文批改 Web 模块
 
-第三、四周已加入 Qwen3-1.7B A/B 本地接入口、桌面独立窗口、生成耗时与预算校验、原始报告导出及人工复核表。完整运行与交付说明见 [6号第三第四周系统交付](docs/member6-week34.md)。桌面源码入口为 `python run_desktop.py`，本机模型配置由 `scripts/configure_model_b.py` 生成；模型权重与 EXE 不放入 Git。
+第三、四周已加入 Qwen3-1.7B A/B 本地接入口、桌面独立窗口、生成耗时与预算校验、原始报告导出及人工复核表。完整运行与交付说明见 [6 号系统交付](docs/member6-week34.md)。桌面源码入口为 `python run_desktop.py`，本机 B 配置由 `scripts/configure_model_b.py` 生成。B/C 适配器见 [模型目录](models/README.md)。
 
-配置模型 B 后页面默认使用真实本地模型；未配置时保留团队共享模拟接口。`process_essay(essay_text)` 的旧回调继续调用 `inference.mock_api.mock_generate_review(essay_text)`，保持已有集成契约。
+配置 B 后可使用真实本地模型。共享模拟接口和 `process_essay(essay_text)` 的调用契约保留。项目网页的演示模型暂定 C，安排见 [Web 集成说明](docs/web-integration.md#当前真实模型接入)。
 
 ## 安装与运行
 
