@@ -1,0 +1,48 @@
+{
+  "updated_on": "2026-12-01",
+  "model_group": "C",
+  "weight_precision": "BF16",
+  "gguf_file_type": 32,
+  "adapter_sha256": "7e1c4feb395f060808cfe73399cafd9e1e3054dd82000cd48c50d8cbe7fe27f6",
+  "gguf_sha256": "601f215b3a4c637be90f5a64720acee277c02ac3419f060398bcf65b4bf74cb2",
+  "exe_sha256": "4adaa28fecf0fd3b978c45be18820ac96bad5a2b65260f6ca42d19b0baa64195",
+  "regression": {
+    "total": 187,
+    "passed": 179,
+    "skipped": 8
+  },
+  "native_desktop": {
+    "window_title": "英语作文批改工作台",
+    "model_called": true,
+    "valid_tasks": [
+      "scoring",
+      "feedback",
+      "correction"
+    ],
+    "errors": {},
+    "report_downloadable": true,
+    "correction_highlights": 1,
+    "word_limit_preserves_input": true,
+    "service_stopped": true
+  },
+  "installed_paths_verified": true,
+  "backend_matches_source": true,
+  "final_install_timings": [
+    {
+      "label": "cold",
+      "seconds": 18.637899699999252,
+      "worker_reused": false
+    },
+    {
+      "label": "warm",
+      "seconds": 4.57164379999449,
+      "worker_reused": true
+    }
+  ],
+  "known_model_failure": "150-word fixture: malformed feedback JSON; scoring and correction preserved. No repair or mock fallback.",
+  "report_qa": {
+    "pages": 16,
+    "renderer": "Microsoft Word PDF export with per-page image inspection; bundled LibreOffice renderer unavailable.",
+    "all_pages_visually_checked": true
+  }
+}

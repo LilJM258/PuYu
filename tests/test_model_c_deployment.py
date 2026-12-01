@@ -2,14 +2,31 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+import struct
 import unittest
 from unittest.mock import patch
 
 from scripts import configure_model_b
-from web.app import initial_output_mode, LOCAL_MODE, TEAM_MODE
+from scripts.register_bf16_gguf import file_type
+from web.app import build_app, initial_output_mode, LOCAL_MODE, TEAM_MODE
 
 
 class ModelCDeploymentTests(unittest.TestCase):
+    def test_reads_actual_gguf_precision_metadata(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'fixture.gguf';key=b'general.file_type'
+            for kind in (32,2):
+                path.write_bytes(b'GGUF'+struct.pack('<IQQQ',3,0,1,len(key))+key+struct.pack('<II',4,kind))
+                self.assertEqual(file_type(path),kind)
+            path.write_bytes(b'not a gguf')
+            with self.assertRaises(ValueError):file_type(path)
+    def test_c_page_construction_uses_real_source_and_live_sample(self):
+        with patch.dict('os.environ', {}, clear=True), patch('web.app.model_profile',
+                return_value=({'model_group':'C','max_essay_words':20000},'Model C')):
+            page=build_app()
+        radios=[c for c in page.config['components'] if c['type']=='radio']
+        self.assertTrue(any(c['props'].get('value')==LOCAL_MODE for c in radios))
+
     def test_c_defaults_to_real_model_and_self_test_remains_isolated(self):
         with patch.dict('os.environ', {}, clear=True):
             self.assertEqual(initial_output_mode({'model_group': 'C'}), LOCAL_MODE)

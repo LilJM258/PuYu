@@ -233,6 +233,7 @@ def initial_output_mode(config):
 def build_app():
     config, profile = model_profile()
     initial_mode = initial_output_mode(config)
+    local_default = initial_mode == LOCAL_MODE
     choices = [TEAM_EXAMPLE_LABEL, MODEL_EXAMPLE_LABEL, *(item["label"] for item in examples())]
     with gr.Blocks(title="Essay Lab · SRP 英语作文批改", analytics_enabled=False) as demo:
         gr.HTML('''<header class="hero"><div class="eyebrow">SRP / ESSAY LAB</div>
