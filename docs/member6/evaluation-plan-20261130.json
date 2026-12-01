@@ -1,0 +1,27 @@
+{
+  "version": "week5-ai-spotcheck-20261130",
+  "decided_on": "2026-11-30",
+  "decision_source": "2026-11-30由6号确认采用的本轮执行方案。",
+  "method": "AI四维质量评价＋6号辅助抽查",
+  "second_human_rater": false,
+  "essays": 20,
+  "outputs": 60,
+  "valid_scored": 53,
+  "invalid_unscored": 7,
+  "human_spotcheck_outputs": 5,
+  "human_confirmed": 3,
+  "human_changes_accepted": 2,
+  "ai_rule_audit_outputs": [
+    "output_000003"
+  ],
+  "human_review_mode": "assisted_spotcheck",
+  "judge_prompt_version": "puyu-feedback-rubric-0.2-review-20261130-v2",
+  "claims_scope": "200项关键诊断/建议记录，非穷尽性标注。",
+  "reporting_constraints": [
+    "AI质量分不称为真人独立评分。",
+    "不计算或声称双人QWK/Kappa/一致性。",
+    "不从5份抽查推断总体评分准确率；导出记录未包含抽样机制。",
+    "21/147只描述已记录且已判定的关键判断，不称为整体模型幻觉率。",
+    "不以本节合并评分证明C优于B或教师数据存在因果收益。"
+  ]
+}
