@@ -17,7 +17,7 @@ import gradio as gr
 
 from inference.backend import (TEAM_EXAMPLE, TEAM_EXAMPLE_LABEL, call_team_mock,
                                examples, fixture_outputs, team_task_outputs)
-from inference.schema import TASK_LABELS, check_essay, validate_tasks
+from inference.schema import TASK_LABELS, check_essay, validate_tasks, MAX_MODEL_ESSAY_CHARS
 from inference import model_pipeline
 from inference.context import MAX_ESSAY_WORDS, count_words, load_model_config
 from app_paths import writable_root
@@ -38,7 +38,7 @@ def model_profile():
         config = load_model_config()
         limit = config.get("max_essay_words", MAX_ESSAY_WORDS)
         return config, (f"本机配置：模型 {config['model_group']} · {config['model_id']} · "
-                        f"最多 {limit} 词 · 真实生成结果与失败均可导出。")
+                        f"输入保护上限 {limit} 词 · 整篇评分/反馈仍按token预算校验 · 真实结果与失败均可导出。")
     except (OSError, ValueError) as exc:
         return None, f"本地模型配置尚不可用：{exc}"
 
@@ -61,7 +61,11 @@ def review(essay, mode=TEAM_MODE, scoring_json="", feedback_json="", correction_
     call_seconds = None
     validation_seconds = {}
     try:
-        check_essay(essay)
+        if mode == LOCAL_MODE:
+            config = load_model_config()
+            check_essay(essay, max_words=config['max_essay_words'], max_chars=MAX_MODEL_ESSAY_CHARS)
+        else:
+            check_essay(essay)
         if mode == TEAM_MODE:
             call_started = perf_counter()
             team_report = call_team_mock(essay)
@@ -106,7 +110,7 @@ def review(essay, mode=TEAM_MODE, scoring_json="", feedback_json="", correction_
     status = prefixes[mode] + "\n" + "；".join(parts)
     if errors:
         status += "\n" + "；".join(f"{TASK_LABELS[k]}：{v}" for k, v in errors.items())
-    report = {"schema_version": "web-0.4", "essay": essay, "is_mock": mode in (TEAM_MODE, MOCK_MODE),
+    report = {"schema_version": "web-0.5", "essay": essay, "is_mock": mode in (TEAM_MODE, MOCK_MODE),
               "generated_at": datetime.now(timezone.utc).isoformat(), "word_count": count_words(essay),
               "source": "inference.mock_api.mock_generate_review" if mode == TEAM_MODE else
                         "inference.model_pipeline.generate_review" if mode == LOCAL_MODE else
@@ -124,6 +128,9 @@ def review(essay, mode=TEAM_MODE, scoring_json="", feedback_json="", correction_
         report["model_report"] = model_report
         group = model_report["model_info"]["model_group"]
         status += f"\n实际模型组别 {group}，请结合原始输出核验批改质量。"
+        plan = model_report.get('context', {}).get('correction', {})
+        if plan.get('strategy') == 'segmented':
+            status += f"\n长文纠错按{plan['chunk_count']}段处理；仅全部段落成功时展示完整纠正全文，逐段原始回答可导出。"
     edits_html = ""
     correction_html = corrected_text_html(essay, accepted.get("correction", {}).get("corrected_text", ""))
     if team_report is not None:
@@ -148,12 +155,17 @@ def input_summary(essay, mode):
     if words > limit:
         message += "。已超过上限，请缩短后生成，原文会完整保留。"
     elif essay and mode == LOCAL_MODE:
+        if config.get('correction_chunk_words') and words > config['correction_chunk_words']:
+            message += '\n长文纠错自动分段，耗时随字数增长；可先只选评分和反馈。'
+            if config.get('max_review_seconds'):
+                message += f"整次处理最长{config['max_review_seconds'] / 60:g}分钟，超时保留失败与已生成内容。"
         try:
             plans = model_pipeline.inspect_context(essay, cached_only=True)
             if plans is None:
                 message += "\n提交时会使用真实 tokenizer 校验输入和预留输出的 tokens，首次使用需准备模型。"
             else:
-                details = [f"{TASK_LABELS[t]}输入 {p['input_tokens']} + 预留 {p['reserved_output_tokens']} / {p['context_tokens']} tokens"
+                details = [f"{TASK_LABELS[t]}" + (f"分{p['chunk_count']}段，单段最大" if p.get('strategy') == 'segmented' else '')
+                           + f"输入 {p['input_tokens']} + 预留 {p['reserved_output_tokens']} / {p['context_tokens']} tokens"
                            + ("（超限）" if not p["fits"] else "") for t, p in plans.items()]
                 message += "\n" + "；".join(details)
         except (ValueError, OSError) as exc:
@@ -213,10 +225,14 @@ def launch_options():
             "css": (ROOT / "web/style.css").read_text(encoding="utf-8"), "footer_links": []}
 
 
+def initial_output_mode(config):
+    configured = bool(config and config['model_group'] in ('B', 'C'))
+    return LOCAL_MODE if configured and not os.environ.get('PUYU_SELF_TEST') else TEAM_MODE
+
+
 def build_app():
     config, profile = model_profile()
-    local_default = bool(config and config["model_group"] == "B" and not os.environ.get("PUYU_SELF_TEST"))
-    initial_mode = LOCAL_MODE if local_default else TEAM_MODE
+    initial_mode = initial_output_mode(config)
     choices = [TEAM_EXAMPLE_LABEL, MODEL_EXAMPLE_LABEL, *(item["label"] for item in examples())]
     with gr.Blocks(title="Essay Lab · SRP 英语作文批改", analytics_enabled=False) as demo:
         gr.HTML('''<header class="hero"><div class="eyebrow">SRP / ESSAY LAB</div>
@@ -249,7 +265,7 @@ def build_app():
                         with gr.Row():
                             submit = gr.Button("生成批改报告", variant="primary", elem_id="review-button")
                             clear = gr.Button("清空")
-                        gr.Markdown("模型 B 建议先用 50–150 词短作文。词数上限及真实 token 预算分别检查，超限保留原文；完整纠错过长时请缩短作文。")
+                        gr.Markdown("长作文按实际 token 预算检查，原文不截断。长文纠错会自动分段，耗时随字数增长；可先只选评分和反馈。任何分段失败都会保留原始回答，不展示残缺的纠正全文。")
                     with gr.Column(scale=7, min_width=300, elem_id="report-column"):
                         gr.Markdown("### 02 / 六维评分")
                         status = gr.Textbox(value=empty_outputs()[0], label="处理状态", lines=4, interactive=False, elem_id="report-status")
@@ -318,9 +334,9 @@ def build_app():
             with gr.Tab("使用说明"):
                 gr.Markdown('''### 作文批改演示
 
-默认来源为团队模拟接口，实际调用 `inference.mock_api.mock_generate_review(essay_text)`。
+已配置模型 B/C 时默认使用本地模型；未配置时使用团队模拟接口 `inference.mock_api.mock_generate_review(essay_text)`。
 “本地模型（Qwen）”调用共享的 `inference.model_pipeline.generate_review`，分别执行评分、LEAF 反馈与纠错。
-本机模型身份在页面顶部和导出报告中显示。模型 B 使用官方 Qwen3-1.7B 加已交付 Adapter，关闭 thinking，并从实际分词器核对结束符；不通过截取或修补 JSON 隐藏失败。
+本机模型身份在页面顶部和导出报告中显示。模型 B/C 使用官方 Qwen3-1.7B 加对应 Adapter，关闭 thinking，并从实际分词器核对结束符；原始回答和失败均保留。
 
 “展示样例（非接口）”用于颜色与布局验证，载入展示样例会明确切换到此模式。
 “接口 JSON 联调”用于独立评分、LEAF 反馈与全文纠错数据检查，不更改团队接口或训练标签。

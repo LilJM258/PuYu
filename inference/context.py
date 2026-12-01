@@ -1,6 +1,7 @@
 """Shared essay limits and task prompts aligned with training_data_v1."""
 
 import json
+import math
 import os
 import re
 from pathlib import Path
@@ -9,6 +10,7 @@ from app_paths import install_root, is_packaged, writable_root
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_ESSAY_WORDS = 300
+MAX_MODEL_WORDS = 20_000
 WORD_PATTERN = re.compile(r"[A-Za-z0-9]+(?:['’\-][A-Za-z0-9]+)*")
 TASK_PROMPTS = {
     "scoring": "Score the following English essay on cohesion, syntax, vocabulary, phraseology, grammar, and conventions using the ELLIPSE 1-5 rubric. Preserve decimal scores. Return a JSON object with a scores object containing exactly these six keys.",
@@ -53,7 +55,7 @@ def load_model_config():
         raise ValueError("max_time_seconds 必须在 1–600 之间")
     if type(config.get("local_files_only")) is not bool:
         raise ValueError("local_files_only 必须是布尔值")
-    for key in ("cache_dir", "model_path", "adapter_path", "runtime_python", "worker_path"):
+    for key in ("cache_dir", "model_path", "adapter_path", "runtime_python", "worker_path", 'native_server_path', 'native_model_path'):
         value = config.get(key, "")
         if not isinstance(value, str):
             raise ValueError(f"{key} 必须是路径字符串")
@@ -67,9 +69,32 @@ def load_model_config():
     if config["model_group"] != "A" and not (config.get("model_path") or config.get("adapter_path")):
         raise ValueError("B/C/D 必须配置实际的模型目录或 LoRA adapter_path")
     word_limit = config.get("max_essay_words", MAX_ESSAY_WORDS)
-    if type(word_limit) is not int or not 10 <= word_limit <= MAX_ESSAY_WORDS:
-        raise ValueError("max_essay_words 必须为 10–300 的整数")
+    if type(word_limit) is not int or not 10 <= word_limit <= MAX_MODEL_WORDS:
+        raise ValueError(f"max_essay_words 必须为 10–{MAX_MODEL_WORDS} 的整数")
     config["max_essay_words"] = word_limit
+    chunk_words = config.get('correction_chunk_words', 0)
+    if type(chunk_words) is not int or not 0 <= chunk_words <= 1000:
+        raise ValueError('correction_chunk_words 必须为0–1000的整数')
+    if type(config.get('adaptive_correction_budget', False)) is not bool:
+        raise ValueError('adaptive_correction_budget 必须为布尔值')
+    for key in ('merge_adapter_for_inference', 'persistent_worker'):
+        if type(config.get(key, False)) is not bool:
+            raise ValueError(f'{key}必须为布尔值')
+    total_time = config.get('max_review_seconds', 0)
+    if type(total_time) not in (int, float) or not 0 <= total_time <= 7200:
+        raise ValueError('max_review_seconds 必须为0–7200秒')
+    prefill = config.get('prefill_chunk_tokens', 0)
+    if type(prefill) is not int or prefill and not 128 <= prefill <= 2048:
+        raise ValueError('prefill_chunk_tokens必须为0或128–2048之间的整数')
+    fraction = config.get('gpu_memory_fraction')
+    if fraction is not None and (type(fraction) not in (int, float) or not .5 <= fraction <= 1):
+        raise ValueError('gpu_memory_fraction必须在0.5–1之间')
+    if config.get('inference_engine', 'transformers') not in ('transformers', 'llama_cpp'):
+        raise ValueError('不支持的本地推理引擎')
+    if config.get('inference_engine') == 'llama_cpp':
+        for key in ('native_server_path', 'native_model_path'):
+            if not config.get(key) or not Path(config[key]).is_file():
+                raise ValueError(f'16位加速引擎缺少文件：{key}')
     return config
 
 
@@ -84,16 +109,58 @@ def task_prompt(essay, task, tokenizer):
     return "<|im_start|>user\n" + content + "<|im_end|>\n<|im_start|>assistant\n"
 
 
+def correction_chunks(essay, max_words):
+    """Return contiguous, lossless spans, preferring paragraph/sentence boundaries."""
+    matches = list(WORD_PATTERN.finditer(essay))
+    if not max_words or len(matches) <= max_words:
+        return [essay]
+    chunks, start, word_start = [], 0, 0
+    while len(matches) - word_start > max_words:
+        end = matches[word_start + max_words].start()
+        floor = matches[word_start + max_words // 2].start()
+        candidates = list(re.finditer(r'\n\s*\n|[.!?][\"\')\]]*\s+', essay[floor:end]))
+        if candidates:
+            end = floor + candidates[-1].end()
+        chunks.append(essay[start:end])
+        start = end
+        while word_start < len(matches) and matches[word_start].start() < start:
+            word_start += 1
+    chunks.append(essay[start:])
+    return chunks
+
+
+def correction_budget(essay, tokenizer, config):
+    ceiling = config['max_new_tokens']['correction']
+    if not config.get('adaptive_correction_budget'):
+        return ceiling
+    body_tokens = len(tokenizer.encode(essay, add_special_tokens=False))
+    return min(ceiling, max(256, math.ceil(body_tokens * 1.4) + 96))
+
+
 def context_plan(essay, tokenizer, config, tasks):
     plans = {}
     for task in tasks:
         prompt = task_prompt(essay, task, tokenizer)
         tokens = len(tokenizer.encode(prompt, add_special_tokens=False))
-        reserve = config["max_new_tokens"][task]
+        reserve = correction_budget(essay, tokenizer, config) if task == 'correction' else config["max_new_tokens"][task]
         plans[task] = {
             "input_tokens": tokens,
             "reserved_output_tokens": reserve,
             "context_tokens": config["context_tokens"],
             "fits": tokens + reserve <= config["context_tokens"],
         }
+        if task == 'correction' and config.get('correction_chunk_words'):
+            chunks = correction_chunks(essay, config['correction_chunk_words'])
+            if len(chunks) > 1:
+                segments = []
+                for chunk in chunks:
+                    content = chunk.strip()
+                    n = len(tokenizer.encode(task_prompt(content, task, tokenizer), add_special_tokens=False))
+                    budget = correction_budget(content, tokenizer, config)
+                    segments.append(dict(input_tokens=n, reserved_output_tokens=budget,
+                                         fits=n + budget <= config['context_tokens']))
+                plans[task].update(strategy='segmented', chunk_count=len(chunks),
+                    full_input_tokens=tokens, input_tokens=max(x['input_tokens'] for x in segments),
+                    reserved_output_tokens=max(x['reserved_output_tokens'] for x in segments),
+                    segments=segments, fits=all(x['fits'] for x in segments))
     return plans

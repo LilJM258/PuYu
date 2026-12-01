@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1050" height="410" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1050 410" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1050" height="410"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-410)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="40" y="375" style="font-family: SimHei; font-size: 24px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,750) scale(1,-1)">模型B单次桌面演示耗时</text>
+			<g transform="">
+				<path d="M 75,95 L 975,95 Z" style="stroke: rgb(87%,90%,92%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 75,134.166667 L 975,134.166667 Z" style="stroke: rgb(87%,90%,92%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 75,173.333333 L 975,173.333333 Z" style="stroke: rgb(87%,90%,92%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 75,212.5 L 975,212.5 Z" style="stroke: rgb(87%,90%,92%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 75,251.666667 L 975,251.666667 Z" style="stroke: rgb(87%,90%,92%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 75,290.833333 L 975,290.833333 Z" style="stroke: rgb(87%,90%,92%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<path d="M 75,330 L 975,330 Z" style="stroke: rgb(87%,90%,92%); stroke-linecap: butt; stroke-width: 0.25;"/>
+				<g transform="">
+					<rect x="105.0" y="95.0" width="120.0" height="47.47914215277913" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,36%,51%); fill-rule: evenodd;"/>
+					<rect x="285.0" y="95.0" width="120.0" height="36.97420949166701" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,36%,51%); fill-rule: evenodd;"/>
+					<rect x="465.0" y="95.0" width="120.0" height="20.076024019445313" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,36%,51%); fill-rule: evenodd;"/>
+					<rect x="645.0" y="95.0" width="120.0" height="48.47827337500141" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,36%,51%); fill-rule: evenodd;"/>
+					<rect x="825.0" y="95.0" width="120.0" height="195.65904754166638" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,36%,51%); fill-rule: evenodd;"/>
+					<g transform=""/>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 75,95 L 975,95 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 75,95 L 75,90 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 255,95 L 255,90 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 435,95 L 435,90 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 615,95 L 615,90 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 795,95 L 795,90 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 975,95 L 975,90 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,165,90)">
+							<text x="-34.0" y="-17.0" style="font-family: SimHei; font-size: 17px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-34) scale(1,-1)">评分生成</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,345,90)">
+							<text x="-34.0" y="-17.0" style="font-family: SimHei; font-size: 17px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-34) scale(1,-1)">反馈生成</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,525,90)">
+							<text x="-34.0" y="-17.0" style="font-family: SimHei; font-size: 17px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-34) scale(1,-1)">纠错生成</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,705,90)">
+							<text x="-34.0" y="-17.0" style="font-family: SimHei; font-size: 17px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-34) scale(1,-1)">模型准备</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,885,90)">
+							<text x="-34.0" y="-17.0" style="font-family: SimHei; font-size: 17px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-34) scale(1,-1)">整次处理</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 75,95 L 75,330 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 75,95 L 70,95 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 75,134.166667 L 70,134.166667 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 75,173.333333 L 70,173.333333 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 75,212.5 L 70,212.5 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 75,251.666667 L 70,251.666667 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 75,290.833333 L 70,290.833333 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 75,330 L 70,330 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,70,95)">
+							<text x="-7.5" y="-6.0" style="font-family: SimHei; font-size: 15px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-12) scale(1,-1)">0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,70,134.166667)">
+							<text x="-15.0" y="-6.0" style="font-family: SimHei; font-size: 15px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-12) scale(1,-1)">30</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,70,173.333333)">
+							<text x="-15.0" y="-6.0" style="font-family: SimHei; font-size: 15px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-12) scale(1,-1)">60</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,70,212.5)">
+							<text x="-15.0" y="-6.0" style="font-family: SimHei; font-size: 15px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-12) scale(1,-1)">90</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,70,251.666667)">
+							<text x="-22.5" y="-6.0" style="font-family: SimHei; font-size: 15px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-12) scale(1,-1)">120</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,70,290.833333)">
+							<text x="-22.5" y="-6.0" style="font-family: SimHei; font-size: 15px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-12) scale(1,-1)">150</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,70,330)">
+							<text x="-22.5" y="-6.0" style="font-family: SimHei; font-size: 15px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-12) scale(1,-1)">180</text>
+						</g>
+					</g>
+				</g>
+			</g>
+			<text x="138.75" y="152.47914215277913" style="font-family: SimHei; font-size: 15px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,304) scale(1,-1)">36.367s</text>
+			<text x="318.75" y="141.974209491667" style="font-family: SimHei; font-size: 15px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,283) scale(1,-1)">28.321s</text>
+			<text x="498.75" y="125.07602401944531" style="font-family: SimHei; font-size: 15px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,250) scale(1,-1)">15.377s</text>
+			<text x="678.75" y="153.4782733750014" style="font-family: SimHei; font-size: 15px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,306) scale(1,-1)">37.132s</text>
+			<text x="855.0" y="300.6590475416664" style="font-family: SimHei; font-size: 15px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,601) scale(1,-1)">149.867s</text>
+			<text x="40" y="34" style="font-family: SimHei; font-size: 16px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,68) scale(1,-1)">2026-11-25实测记录；整次处理包含准备及其他开销，各柱不是互斥耗时分解。</text>
+		</g>
+	</g>
+</svg>

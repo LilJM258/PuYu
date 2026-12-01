@@ -1,0 +1,83 @@
+{
+  "review_date": "2026-11-30",
+  "rater_kind": "llm",
+  "judge_model": "Codex 对话模型（具体底层版本未公开）",
+  "judge_prompt_version": "puyu-feedback-rubric-0.2-review-20261130-v2",
+  "outputs": 60,
+  "essays": 20,
+  "valid_outputs": 53,
+  "invalid_outputs": 7,
+  "failure_rate": 0.11666666666666667,
+  "human_raters_in_this_delivery": 1,
+  "independent_human_agreement": null,
+  "outputs_with_recorded_invalid_claims": 17,
+  "recorded_claims": {
+    "valid": 126,
+    "uncertain": 53,
+    "invalid": 21
+  },
+  "recorded_claim_invalid_fraction": 0.14285714285714285,
+  "claims_coverage_note": "仅覆盖本次逐项记录的关键诊断/建议，非穷尽性标注；比例仅适用于已记录判断，不直接解释为完整模型幻觉率。",
+  "score_fields": {
+    "problem_accuracy_1_5": {
+      "n": 53,
+      "mean": 3.509433962264151,
+      "sample_sd": 0.7238423518714864,
+      "na_count": 0
+    },
+    "suggestion_specificity_1_5": {
+      "n": 53,
+      "mean": 2.792452830188679,
+      "sample_sd": 1.2146302154286384,
+      "na_count": 0
+    },
+    "edit_validity_1_5": {
+      "n": 41,
+      "mean": 3.5365853658536586,
+      "sample_sd": 0.6744464758455543,
+      "na_count": 12
+    },
+    "faithfulness_1_5": {
+      "n": 53,
+      "mean": 4.09433962264151,
+      "sample_sd": 0.7662132396351309,
+      "na_count": 0
+    }
+  },
+  "source_sha256": "e03149bf0b76af701628faa68405bf3708b14d537a3a472b4bafbb5b4a59f4f9",
+  "revision_version": "spotcheck-revision-1",
+  "independent_human_raters_in_this_delivery": 0,
+  "human_spotcheck": {
+    "reviewer_ids": [
+      "6"
+    ],
+    "reviewed_outputs": 5,
+    "confirmed": 3,
+    "change_requests": 2,
+    "accepted_changes": 2,
+    "unaudited_by_human_outputs": 55,
+    "source_sha256": "f2677ea1287076c25168b83e0801e6882d531be656e4a4c9946969662375a61e"
+  },
+  "revised_score_outputs": [
+    "output_000003",
+    "output_000025",
+    "output_000045"
+  ],
+  "aggregation_note": "均值为53份适用的修订后AI质量分；5份人工辅助抽查单独附存，不作为第二位独立评审叠加平均。",
+  "random_spotcheck": {
+    "seed": 20261130,
+    "method": "Python random.Random(seed).sample; 从60份无放回抽10份，分数生成后确定清单。",
+    "output_ids": [
+      "output_000049",
+      "output_000009",
+      "output_000038",
+      "output_000004",
+      "output_000022",
+      "output_000023",
+      "output_000020",
+      "output_000006",
+      "output_000047",
+      "output_000043"
+    ]
+  }
+}

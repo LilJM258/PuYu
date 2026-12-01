@@ -257,7 +257,7 @@ class DesktopApp:
           t.dispatchEvent(new Event('input',{{bubbles:true}}));}})()""")
         self.wait_for_dom(f"document.querySelector('#input-limit').textContent.includes('{excess} / {config['max_essay_words']}')")
         self.window.evaluate_js("Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()==='生成批改报告').click()")
-        self.wait_for_dom(f"document.querySelector('#report-status textarea').value.includes('最多接收 {config['max_essay_words']} 词')")
+        self.wait_for_dom(f"document.querySelector('#report-status textarea').value.includes('最多接收 {config['max_essay_words']} 词') || document.querySelector('#report-status textarea').value.includes('超过 {config['max_essay_words']} 词')")
         self.record('B_word_limit_preserves_input', self.window.evaluate_js(
             f"document.querySelector('#essay-input textarea').value === 'word '.repeat({excess})"))
 

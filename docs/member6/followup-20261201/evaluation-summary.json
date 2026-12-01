@@ -1,0 +1,270 @@
+{
+  "updated_on": "2026-12-01",
+  "source_batch": "fixed160-followup-generated-20261130",
+  "essay_count": 30,
+  "outputs": 90,
+  "valid_rated": 84,
+  "failed_unscored": 6,
+  "human_reviews_this_batch": 0,
+  "rubric_version": "0.2",
+  "judge": {
+    "judge_model": "OpenAI Codex session assistant (exact model ID not exposed)",
+    "model_version_status": "The current execution environment does not expose a precise model/snapshot ID; not independently reproducible by model ID.",
+    "judge_prompt_version": "member6-fixed30-blind-v1-20261130",
+    "prompt_sha256": "c1325a8fd3f276ad92b55d463641bb8477304e38145df3e71f4565d7d37d8b32",
+    "rubric_version": "0.2",
+    "rater_kind": "llm",
+    "human_reviews_completed": 0,
+    "method": "Current-session assistant reads anonymized packets and records reasoned judgments; no API batch calls or paid judge service.",
+    "blind_limit": "Explicit per-output model labels withheld until all ratings are frozen; evaluator has seen aggregate project reports."
+  },
+  "groups": [
+    {
+      "model": "A",
+      "rater_kind": "llm",
+      "expected_outputs": 30,
+      "valid_generated_outputs": 30,
+      "reviewed_valid_outputs": 30,
+      "ratings": 30,
+      "dimensions": {
+        "problem_accuracy_1_5": {
+          "count": 30,
+          "mean": 4.3,
+          "sample_sd": 0.7497125886079554,
+          "rating_count": 30,
+          "not_applicable_ratings": 0
+        },
+        "suggestion_specificity_1_5": {
+          "count": 30,
+          "mean": 2.7,
+          "sample_sd": 0.7497125886079554,
+          "rating_count": 30,
+          "not_applicable_ratings": 0
+        },
+        "edit_validity_1_5": {
+          "count": 30,
+          "mean": 3.3333333333333335,
+          "sample_sd": 0.47946330148538413,
+          "rating_count": 30,
+          "not_applicable_ratings": 0
+        },
+        "faithfulness_1_5": {
+          "count": 30,
+          "mean": 4.633333333333334,
+          "sample_sd": 0.5560534167675355,
+          "rating_count": 30,
+          "not_applicable_ratings": 0
+        }
+      },
+      "claim_rating_counts": {
+        "valid": 48,
+        "uncertain": 12
+      },
+      "pooled_invalid_claim_rating_rate": 0.0,
+      "hallucinated_sample_rating_rate": 0.0,
+      "checked_sample_ratings": 18,
+      "note": "Claim/rate counts pool independent rater judgments, not adjudicated unique claims."
+    },
+    {
+      "model": "B",
+      "rater_kind": "llm",
+      "expected_outputs": 30,
+      "valid_generated_outputs": 28,
+      "reviewed_valid_outputs": 28,
+      "ratings": 30,
+      "dimensions": {
+        "problem_accuracy_1_5": {
+          "count": 28,
+          "mean": 3.5357142857142856,
+          "sample_sd": 1.0708993401928104,
+          "rating_count": 28,
+          "not_applicable_ratings": 0
+        },
+        "suggestion_specificity_1_5": {
+          "count": 28,
+          "mean": 2.392857142857143,
+          "sample_sd": 0.9164862737363227,
+          "rating_count": 28,
+          "not_applicable_ratings": 0
+        },
+        "edit_validity_1_5": {
+          "count": 28,
+          "mean": 3.107142857142857,
+          "sample_sd": 0.4162696521251859,
+          "rating_count": 28,
+          "not_applicable_ratings": 0
+        },
+        "faithfulness_1_5": {
+          "count": 28,
+          "mean": 3.8214285714285716,
+          "sample_sd": 1.1880133254200735,
+          "rating_count": 28,
+          "not_applicable_ratings": 0
+        }
+      },
+      "claim_rating_counts": {
+        "valid": 37,
+        "invalid": 11,
+        "uncertain": 8
+      },
+      "pooled_invalid_claim_rating_rate": 0.22916666666666666,
+      "hallucinated_sample_rating_rate": 0.45,
+      "checked_sample_ratings": 20,
+      "note": "Claim/rate counts pool independent rater judgments, not adjudicated unique claims."
+    },
+    {
+      "model": "C",
+      "rater_kind": "llm",
+      "expected_outputs": 30,
+      "valid_generated_outputs": 26,
+      "reviewed_valid_outputs": 26,
+      "ratings": 30,
+      "dimensions": {
+        "problem_accuracy_1_5": {
+          "count": 26,
+          "mean": 3.4615384615384617,
+          "sample_sd": 1.1038394532093598,
+          "rating_count": 26,
+          "not_applicable_ratings": 0
+        },
+        "suggestion_specificity_1_5": {
+          "count": 26,
+          "mean": 2.8076923076923075,
+          "sample_sd": 0.8494342008292706,
+          "rating_count": 26,
+          "not_applicable_ratings": 0
+        },
+        "edit_validity_1_5": {
+          "count": 26,
+          "mean": 3.1923076923076925,
+          "sample_sd": 0.5670436151994497,
+          "rating_count": 26,
+          "not_applicable_ratings": 0
+        },
+        "faithfulness_1_5": {
+          "count": 26,
+          "mean": 3.730769230769231,
+          "sample_sd": 1.1509193649493368,
+          "rating_count": 26,
+          "not_applicable_ratings": 0
+        }
+      },
+      "claim_rating_counts": {
+        "valid": 31,
+        "uncertain": 6,
+        "invalid": 15
+      },
+      "pooled_invalid_claim_rating_rate": 0.32608695652173914,
+      "hallucinated_sample_rating_rate": 0.6,
+      "checked_sample_ratings": 20,
+      "note": "Claim/rate counts pool independent rater judgments, not adjudicated unique claims."
+    }
+  ],
+  "common_valid_count": 25,
+  "common_valid_dimensions": {
+    "A": {
+      "problem_accuracy_1_5": {
+        "n": 25,
+        "mean": 4.24,
+        "sample_sd": 0.7788880963698616
+      },
+      "suggestion_specificity_1_5": {
+        "n": 25,
+        "mean": 2.72,
+        "sample_sd": 0.7371114795831993
+      },
+      "edit_validity_1_5": {
+        "n": 25,
+        "mean": 3.32,
+        "sample_sd": 0.47609522856952335
+      },
+      "faithfulness_1_5": {
+        "n": 25,
+        "mean": 4.6,
+        "sample_sd": 0.5773502691896257
+      }
+    },
+    "B": {
+      "problem_accuracy_1_5": {
+        "n": 25,
+        "mean": 3.64,
+        "sample_sd": 1.0754843869934452
+      },
+      "suggestion_specificity_1_5": {
+        "n": 25,
+        "mean": 2.4,
+        "sample_sd": 0.8660254037844386
+      },
+      "edit_validity_1_5": {
+        "n": 25,
+        "mean": 3.08,
+        "sample_sd": 0.4
+      },
+      "faithfulness_1_5": {
+        "n": 25,
+        "mean": 3.92,
+        "sample_sd": 1.1874342087037917
+      }
+    },
+    "C": {
+      "problem_accuracy_1_5": {
+        "n": 25,
+        "mean": 3.48,
+        "sample_sd": 1.1224972160321824
+      },
+      "suggestion_specificity_1_5": {
+        "n": 25,
+        "mean": 2.84,
+        "sample_sd": 0.8504900548115383
+      },
+      "edit_validity_1_5": {
+        "n": 25,
+        "mean": 3.2,
+        "sample_sd": 0.5773502691896257
+      },
+      "faithfulness_1_5": {
+        "n": 25,
+        "mean": 3.76,
+        "sample_sd": 1.1647603473104098
+      }
+    }
+  },
+  "ratings_freeze": {
+    "ratings_sha256": "aa136df141cf30420a5925f6ba8f451041863315e7d865cc638b5132bb31a754",
+    "outputs": 90,
+    "rated_valid": 84,
+    "failed_unscored": 6,
+    "frozen_at": "2026-12-01T07:29:52.987466+00:00",
+    "quotes_verified": true,
+    "model_mapping_not_read_during_rating": true,
+    "prior_aggregate_reports_seen": true,
+    "judge_prompt_version": "member6-fixed30-blind-v1-20261130"
+  },
+  "source_verification": {
+    "source_archive_sha256": "a780bffd9a176dcfa64247eeeb03721cf0e01e3c0535cbd77d10fc099f4fb41a",
+    "input_sha256": "0a16a9f2908bafae89fcede2bb95817008bf65e008472d07d728538babb2ec44",
+    "protocol_sha256": "44dd63807b79c9bf739950bbf86f3d87b6c9a923ee93e22edb38d22e49e35536",
+    "fixed_ids_match": true,
+    "original_essays_match": true,
+    "predictions_verified": true,
+    "predictions_per_model": 160,
+    "feedback_essays": 30,
+    "anonymous_outputs": 90,
+    "valid_feedback": {
+      "A": 30,
+      "B": 28,
+      "C": 26
+    },
+    "failed_feedback": 6,
+    "blind_seed": 42,
+    "judge_batch_seed": 20261130,
+    "review_manifest_fingerprint": "2cba19edf1927aafc875d01d54e74df77c37c6940273dd02a6995be0c3be368f"
+  },
+  "interpretation": "Single AI judge descriptive ratings; no second rater or human audit for this batch; selected claim rates are not exhaustive model hallucination rates; no causal claim about teacher data.",
+  "limitations": [
+    "Exact judge model snapshot not exposed by runtime.",
+    "Judge saw aggregate project reports before anonymized per-output rating.",
+    "No API sampling parameters or exact replay possible for this current-session assessment.",
+    "Human spotchecks from the previous 20-essay batch do not apply to this batch."
+  ]
+}

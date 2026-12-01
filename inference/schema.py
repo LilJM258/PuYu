@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 from inference.context import MAX_ESSAY_WORDS, count_words
 
 MAX_ESSAY_CHARS = 12_000
+MAX_MODEL_ESSAY_CHARS = 160_000
 DIMENSIONS = {
     "cohesion": "连贯性", "syntax": "句法", "vocabulary": "词汇",
     "phraseology": "措辞", "grammar": "语法", "conventions": "规范",
@@ -51,7 +52,7 @@ class FeedbackOutput(Contract):
 
 
 class CorrectionOutput(Contract):
-    corrected_text: Annotated[str, Field(min_length=1, max_length=20000)]
+    corrected_text: Annotated[str, Field(min_length=1, max_length=160000)]
 
     @field_validator("corrected_text")
     @classmethod
@@ -72,14 +73,14 @@ TASK_MODELS = {"scoring": ScoringOutput, "feedback": FeedbackOutput, "correction
 TASK_LABELS = {"scoring": "评分", "feedback": "反馈", "correction": "纠错"}
 
 
-def check_essay(essay: str) -> None:
+def check_essay(essay: str, *, max_words=MAX_ESSAY_WORDS, max_chars=MAX_ESSAY_CHARS) -> None:
     if not isinstance(essay, str) or not essay.strip():
         raise ValueError("请先输入英文作文，或点击“载入样例”。")
-    if len(essay) > MAX_ESSAY_CHARS:
-        raise ValueError(f"作文超过 {MAX_ESSAY_CHARS:,} 个字符；原型不自动截断，请缩短后重试。")
+    if len(essay) > max_chars:
+        raise ValueError(f"作文超过 {max_chars:,} 个字符；原文未截断，请缩短后重试。")
     words = count_words(essay)
-    if words > MAX_ESSAY_WORDS:
-        raise ValueError(f"作文为 {words} 词，超过 {MAX_ESSAY_WORDS} 词上限。请缩短后重试，原文未截断。")
+    if words > max_words:
+        raise ValueError(f"作文为 {words} 词，超过 {max_words} 词上限。请缩短后重试，原文未截断。")
 
 
 def _unique_object(pairs):
