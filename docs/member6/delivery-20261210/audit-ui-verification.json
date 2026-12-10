@@ -1,0 +1,17 @@
+{
+  "all_30_items": true,
+  "original_and_feedback_visible": true,
+  "ai_initially_collapsed": true,
+  "seeded_real_audits": 5,
+  "pending_draft_preserved": true,
+  "draft_reversion_clears_old_draft": true,
+  "pending_save_preserves_scores_without_confirming": true,
+  "explicit_manual_decision_only": true,
+  "modified_score_and_original_separate": true,
+  "reload_persists": true,
+  "download_contains_30_records": true,
+  "untouched_24_stay_pending": true,
+  "invalid_scores_disabled": true,
+  "qa_records_are_not_real_human_reviews": true,
+  "script_errors": []
+}

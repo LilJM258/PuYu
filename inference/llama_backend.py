@@ -112,13 +112,16 @@ class NativeClient:
         with self.opener.open(request, timeout=timeout) as response:
             return json.load(response)
 
-    def generate(self, prompt, task, config):
+    def generate(self, prompt, task, config, json_schema=None):
         count = len(self.request('/tokenize', dict(content=prompt, add_special=False, parse_special=True))['tokens'])
         budget = config['max_new_tokens'][task]
+        if count + budget > config.get('context_tokens', 32768):
+            raise ValueError('输入与输出预留超出上下文，原文未截断')
         started = time.perf_counter()
         try:
             response = self.request('/completion', dict(prompt=prompt, n_predict=budget,
-                temperature=0, repeat_penalty=1.05, stop=['<|im_end|>'], cache_prompt=True),
+                temperature=0, repeat_penalty=1.05, stop=['<|im_end|>'], cache_prompt=True,
+                **({'json_schema': json_schema} if json_schema is not None else {})),
                 timeout=config['max_time_seconds'])
         except (OSError, ValueError):
             self.close()

@@ -25,7 +25,8 @@ class ModelCDeploymentTests(unittest.TestCase):
                 return_value=({'model_group':'C','max_essay_words':20000},'Model C')):
             page=build_app()
         radios=[c for c in page.config['components'] if c['type']=='radio']
-        self.assertTrue(any(c['props'].get('value')==LOCAL_MODE for c in radios))
+        self.assertTrue(any(c['props'].get('value')=='模型 C' for c in radios))
+        self.assertFalse(any(c['props'].get('elem_id')=='example-picker' for c in page.config['components']))
 
     def test_c_defaults_to_real_model_and_self_test_remains_isolated(self):
         with patch.dict('os.environ', {}, clear=True):

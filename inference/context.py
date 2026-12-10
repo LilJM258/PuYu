@@ -24,7 +24,7 @@ def count_words(essay):
     return len(WORD_PATTERN.findall(essay or ""))
 
 
-def load_model_config():
+def load_model_config(model_group=None):
     custom_path = os.environ.get("PUYU_MODEL_CONFIG")
     if custom_path:
         path = Path(custom_path)
@@ -36,6 +36,14 @@ def load_model_config():
     config = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(config, dict):
         raise ValueError("模型配置必须为 JSON 对象")
+    if model_group is not None:
+        if model_group not in ('A', 'B', 'C'):
+            raise ValueError('请选择模型A、B或C')
+        if model_group != config.get('model_group'):
+            profile = config.get('model_profiles', {}).get(model_group)
+            if not isinstance(profile, dict) or profile.get('model_group') != model_group:
+                raise ValueError(f'模型{model_group}尚未配置，请配置实际权重；不会替用其他模型')
+            config.update(profile)
     if config.get("model_group") not in ("A", "B", "C", "D"):
         raise ValueError("model_group 必须为 A、B、C 或 D")
     if not isinstance(config.get("model_id"), str) or not config["model_id"].strip():

@@ -135,36 +135,14 @@ class DesktopApp:
         if self.result["window_title"] != "英语作文批改工作台":
             raise RuntimeError("桌面窗口标题与工作台名称不一致。")
         self.record("desktop_started", title == "英语作文批改工作台")
-        self.window.evaluate_js("Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()==='载入样例').click()")
-        self.wait_for_dom("document.querySelector('#essay-input textarea')?.value.startsWith('Many students prefers')")
-        self.window.evaluate_js("Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()==='生成批改报告').click()")
-        self.wait_for_dom("document.querySelectorAll('#scores .score-card').length === 6", timeout=60)
-        self.record("six_scores_rendered", True)
-        labels = self.window.evaluate_js(
-            "Array.from(document.querySelectorAll('#scores .score-card > span')).map(e=>e.textContent.trim())")
-        self.record("score_labels", labels)
-        if labels != ["连贯性", "句法", "词汇", "措辞", "语法", "规范"]:
-            raise RuntimeError("六维评分标签与团队约定不一致。")
-        self.wait_for_dom("document.querySelector('#generation-timing').textContent.includes('总处理')")
-        self.record("timing_visible", bool(self.window.evaluate_js("document.querySelector('#generation-timing').textContent.includes('总处理')")))
-        self.record("native_report_status", self.window.evaluate_js("document.querySelector('#report-status textarea').value"))
-        exported = self.read_exported_report()
-        self.record("report_downloadable", exported.get("source") == "inference.mock_api.mock_generate_review")
-        self.capture_window("desktop-window.png")
-        self.window.evaluate_js("Array.from(document.querySelectorAll('[role=tab]')).find(b=>b.textContent.trim()==='人工反馈评价').click()")
-        self.wait_for_dom("document.querySelector('#review-essay textarea')?.value.startsWith('Many students prefers')")
-        self.record('human_tab_mock_report_synced', True)
-        self.window.evaluate_js("Array.from(document.querySelectorAll('[role=tab]')).find(b=>b.textContent.trim()==='批改工作台').click()")
-        self.window.evaluate_js("""(()=>{const t=document.querySelector('#essay-input textarea');
-          Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(t,'word '.repeat(301));
-          t.dispatchEvent(new Event('input',{bubbles:true}));})()""")
-        self.wait_for_dom("document.querySelector('#input-limit').textContent.includes('301 / 300')")
-        self.window.evaluate_js("Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()==='生成批改报告').click()")
-        self.wait_for_dom("document.querySelector('#report-status textarea').value.includes('超过 300')")
-        self.record("word_limit_preserves_input", self.window.evaluate_js("document.querySelector('#essay-input textarea').value === 'word '.repeat(301)"))
+        self.record('model_choices', self.window.evaluate_js("Array.from(document.querySelectorAll('#output-mode input')).map(e=>e.value)"))
+        if self.result['model_choices'] != ['模型 A','模型 B','模型 C']:
+            raise RuntimeError('模型选择不完整')
+        self.record('no_examples', self.window.evaluate_js("document.querySelector('#example-picker') === null"))
+        self.capture_window('vertical-input.png')
         if self.test_model:
             self.test_local_model()
-        self.record("self_test_passed", True)
+        self.record('self_test_passed', True)
 
     def read_exported_report(self):
         from urllib.request import ProxyHandler, build_opener
@@ -208,7 +186,7 @@ class DesktopApp:
     def test_local_model(self):
         from inference.context import load_model_config
         config = load_model_config()
-        self.window.evaluate_js("Array.from(document.querySelectorAll('#output-mode input')).find(e=>e.value==='本地模型（Qwen）').click()")
+        self.window.evaluate_js("Array.from(document.querySelectorAll('#output-mode input')).find(e=>e.value==='模型 C').click()")
         self.window.evaluate_js("Array.from(document.querySelectorAll('#model-tasks input')).filter(e=>!e.checked).forEach(e=>e.click())")
         self.window.evaluate_js("""(()=>{const t=document.querySelector('#essay-input textarea');
           Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(t,'Many students prefers online learning because it saves travel time. Schools should combine online lessons with classroom meetings.');
@@ -226,6 +204,26 @@ class DesktopApp:
         if not seconds or not report.get('raw_outputs', {}).get('feedback'):
             raise RuntimeError('打包模型未产生实际输出，请检查模型依赖和权重。')
         self.record('packaged_model_called', True)
+        self.wait_for_dom("document.querySelectorAll('#scores details').length === 6")
+        self.record('rubrics_initially_closed', self.window.evaluate_js("Array.from(document.querySelectorAll('#scores details')).every(e=>!e.open)"))
+        self.window.evaluate_js("document.querySelector('#scores summary').click()")
+        self.wait_for_dom("document.querySelector('#scores details').open")
+        self.record('rubric_expands', self.window.evaluate_js("document.querySelector('#scores details[open]').textContent.includes('1分：') && document.querySelector('#scores details[open]').textContent.includes('5分：')"))
+        self.record('vertical_scores', self.window.evaluate_js("(()=>{const e=Array.from(document.querySelectorAll('#scores .score-card')); return e.every((v,i)=>i===0||v.getBoundingClientRect().top>=e[i-1].getBoundingClientRect().bottom);})()"))
+        self.window.evaluate_js("document.querySelector('#scores').scrollIntoView({block:'start'})")
+        self.closed.wait(0.5)
+        self.capture_window('vertical-scores.png')
+
+        annotation = report.get('annotation_report', {})
+        if annotation.get('status') != 'success' or not annotation.get('annotations'):
+            raise RuntimeError('真实作文三色标注未产生可定位结果')
+        self.wait_for_dom("document.querySelectorAll('#original-annotations mark.semantic-mark').length > 0")
+        self.record('real_annotations_rendered', self.window.evaluate_js(
+            "document.querySelectorAll('#original-annotations mark.semantic-mark').length"))
+        self.record('annotation_generation_seconds', annotation['generation_seconds'])
+        self.window.evaluate_js("document.querySelector('#original-annotations').scrollIntoView({block:'start'})")
+        self.closed.wait(0.5)
+        self.capture_window('real-annotations.png')
         self.record('packaged_model_generation_seconds', seconds)
         self.record('packaged_model_errors', report.get('errors', {}))
         self.record('model_generation_seconds', report['timing']['generation_seconds'])
@@ -233,7 +231,7 @@ class DesktopApp:
         self.record('model_identity', report['model_report']['model_info'])
         if set(report['raw_outputs']) != {'scoring', 'feedback', 'correction'}:
             raise RuntimeError('实际模型三任务未全部产生输出。')
-        self.window.evaluate_js("document.querySelector('#report-column').scrollIntoView({block:'start'})")
+        self.window.evaluate_js("document.querySelector('#scores').scrollIntoView({block:'start'})")
         self.closed.wait(0.5)
         self.capture_window('model-b-report.png')
         self.window.evaluate_js("document.querySelector('#correction-output').scrollIntoView({block:'start'})")

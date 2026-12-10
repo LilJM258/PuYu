@@ -51,3 +51,18 @@
   #workspace-row { flex-direction: column !important; }
   #input-column, #report-column { min-width: 0 !important; width: 100% !important; flex: none !important; }
 }
+
+/* A single reading order, including scores and timing. */
+.gradio-container { max-width: 900px !important; }
+.score-grid, .timing-grid { grid-template-columns: 1fr !important; }
+.score-card { padding: 0; }
+.score-card summary { display:flex; align-items:center; gap:16px; padding:16px 20px; cursor:pointer; list-style:none; }
+.score-card summary::-webkit-details-marker { display:none; }
+.score-card summary::after { content:'▸'; margin-left:4px; color:#16836d; }
+.score-card details[open] summary::after { content:'▾'; }
+.score-card summary > span:first-child { flex:1; }
+.score-card summary strong { display:inline; margin:0; font-size:24px; }
+.score-card .rubric-toggle { font-size:12px; font-weight:400; }
+.score-rubric { border-top:1px solid var(--border-color-primary); padding:10px 20px; color:var(--body-text-color); }
+.score-rubric p { line-height:1.8; margin:8px 0; }
+.legend-items { flex-direction:column; }

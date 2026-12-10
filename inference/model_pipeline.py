@@ -172,7 +172,7 @@ def _generate_one(essay, task, tokenizer, model, torch, config):
     return text, metrics
 
 
-def _external_review(essay, selected, config):
+def _external_review(essay, selected, config, include_annotations=False):
     """Keep CUDA packages separate from the packaged desktop's CPU runtime."""
     import os
     import subprocess
@@ -189,7 +189,8 @@ def _external_review(essay, selected, config):
         directory = Path(directory)
         request, result = directory / "request.json", directory / "result.json"
         child_config = {k: v for k, v in config.items() if k not in ("runtime_python", "worker_path")}
-        request.write_text(json.dumps({"essay": essay, "tasks": selected, "config": child_config},
+        request.write_text(json.dumps({"essay": essay, "tasks": selected, "config": child_config,
+                                      "include_annotations": include_annotations},
                                      ensure_ascii=False), encoding="utf-8")
         with (logs / "model-worker.log").open("a", encoding="utf-8") as log:
             try:
@@ -265,11 +266,11 @@ def _segmented_correction(essay, plan, tokenizer, model, torch, config, deadline
     return json.dumps(answer, ensure_ascii=False), totals, records, None
 
 
-def generate_review(essay_text, tasks=None):
+def generate_review(essay_text, tasks=None, include_annotations=False, model_group=None):
     """Keep the shared public entry point; return actual raw task results and timings."""
     started = perf_counter()
     check_essay(essay_text, max_words=MAX_MODEL_WORDS, max_chars=MAX_MODEL_ESSAY_CHARS)
-    config = load_model_config()
+    config = load_model_config(model_group) if model_group is not None else load_model_config()
     selected = tuple(TASK_LABELS if tasks is None else tasks)
     if not selected or len(set(selected)) != len(selected) or any(t not in TASK_LABELS for t in selected):
         raise ValueError("模型任务必须是评分、反馈、纠错的非重复选择")
@@ -277,7 +278,7 @@ def generate_review(essay_text, tasks=None):
         raise ValueError(f"当前模型最多接收 {config['max_essay_words']} 词，请缩短作文；原文未截断。")
     if config.get("runtime_python"):
         with _GENERATION_LOCK:
-            return _external_review(essay_text, selected, config)
+            return _external_review(essay_text, selected, config, include_annotations)
     deadline = started + config['max_review_seconds'] if config.get('max_review_seconds') else None
     report = {
         "status": "error", "source": "inference.model_pipeline.generate_review",
@@ -307,7 +308,7 @@ def generate_review(essay_text, tasks=None):
                     weight_precision='BF16', native_model_path=config['native_model_path'],
                     native_version=config.get('native_version', 'unknown'),
                     native_model_sha256=config.get('native_model_sha256', ''),
-                    adapter_runtime='merged_separate_bf16_copy')
+                    adapter_runtime='none_original_base' if config['model_group'] == 'A' else 'merged_separate_bf16_copy')
             plans = context_plan(essay_text, tokenizer, config, selected)
             report["context"] = plans
             runnable = []
@@ -369,6 +370,16 @@ def generate_review(essay_text, tasks=None):
     for result in accepted.values():
         report.update(result)
     report["status"] = "success" if len(accepted) == len(selected) else "partial" if accepted else "error"
+    if include_annotations:
+        from inference.annotations import generate_annotations
+        with _GENERATION_LOCK:
+            try:
+                tokenizer = _tokenizer(_config_key(config))
+                model, _ = _model(_config_key(config))
+                report['annotation_report'] = generate_annotations(essay_text, tokenizer, model, config, deadline)
+            except Exception as exc:
+                report['annotation_report'] = dict(status='error', annotations=[], errors=[dict(error=str(exc))],
+                    completed_chunks=0, total_chunks=0, generation_seconds=0)
     report["timings"]["total_seconds"] = perf_counter() - started
     return report
 

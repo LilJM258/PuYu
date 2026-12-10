@@ -45,7 +45,8 @@ def _execute(request_path, result_path, count):
     os.environ['PUYU_MODEL_CONFIG'] = str(config_path)
     awake = bool(ctypes.windll.kernel32.SetThreadExecutionState(0x80000001))
     try:
-        report = model_pipeline.generate_review(request['essay'], request['tasks'])
+        report = model_pipeline.generate_review(request['essay'], request['tasks'],
+                    include_annotations=request.get('include_annotations', False))
         report['model_info'].update(torch_version=torch.__version__ if torch else None,
           cuda_version=torch.version.cuda if torch else None,
           gpu_name=torch.cuda.get_device_name() if torch and torch.cuda.is_available() else None,

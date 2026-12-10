@@ -7,8 +7,8 @@ from html import escape
 from inference.schema import DIMENSIONS
 
 EMPTY_CARDS = '<div class="empty-report">未提供有效六维评分 · 不补造缺失分数</div>'
-EMPTY_PREVIEW = '<div class="empty-report">载入样例后显示颜色标注；也可在上方输入自己的作文。</div>'
-ANNOTATION_LABELS = {"error": "明确错误", "improvement": "可选改进", "strength": "表达亮点"}
+EMPTY_PREVIEW = '<div class="empty-report">生成报告后，在这里显示原文颜色标注。</div>'
+ANNOTATION_LABELS = {"error": "拼写或明确语法错误", "improvement": "可选改进", "strength": "表达亮点"}
 
 
 def timing_html(report):
@@ -34,15 +34,15 @@ def timing_html(report):
 
 COLOR_LEGEND = '''<aside class="color-legend" aria-label="颜色说明">
   <strong>颜色说明</strong><div class="legend-items">
-  <span><i class="legend-swatch annotation-error"></i>红色：原文明确错误</span>
+  <span><i class="legend-swatch annotation-error"></i>红色：单词拼写错误或明确语法错误</span>
   <span><i class="legend-swatch annotation-improvement"></i>黄色：可选改进</span>
   <span><i class="legend-swatch annotation-strength"></i>绿色：表达亮点</span>
   <span><i class="legend-swatch revision-changed"></i>蓝色：纠正后有改动的句子</span></div>
-  <p>原文三色为模拟样例的人工标注；蓝色仅表示文本变化，不代表对修改质量的判断。未标色不代表没有问题。</p>
+  <p>内容偏题、论据不足、逻辑、结构或表达风格问题不标红，可作为黄色建议。真实作文三色由本地模型判断，仍需复核。蓝色仅表示文本变化，未标色不代表没有问题。</p>
 </aside>'''
 
 
-def annotated_original(essay: str, annotations: list[dict] | None = None) -> str:
+def annotated_original(essay: str, annotations: list[dict] | None = None, model_report=None) -> str:
     """Annotations are authored fixture metadata, never inferred from LEAF text."""
     if not essay:
         return EMPTY_PREVIEW
@@ -58,7 +58,20 @@ def annotated_original(essay: str, annotations: list[dict] | None = None) -> str
         cursor = end
     chunks.append(escape(essay[cursor:]))
     note = "样例人工标注 · 鼠标移到色块上可查看原因。" if annotations else "当前作文没有人工颜色标注；不自动推断错误、改进点或亮点。"
-    return f'<article class="annotated-panel"><p class="annotation-note">{note}</p><div class="annotated-body">' + "".join(chunks) + '</div></article>'
+    details = ''
+    if model_report is not None:
+        note = (f"本地模型标注 · 完成 {model_report['completed_chunks']}/{model_report['total_chunks']} 段 · "
+                f"额外耗时 {model_report['generation_seconds']:.2f} 秒。引用已核对，判断请复核；鼠标移到色块可查看原因。")
+        if not annotations:
+            note += ' 本次没有可显示的可靠标注。'
+        if model_report.get('errors'):
+            note += ' 部分段落失败或未完成，未标色部分不代表没有问题。'
+        if model_report.get('rejected'):
+            note += f" 已跳过 {len(model_report['rejected'])} 条定位无效或重叠的引用。"
+        details = '<ul class="annotation-details">' + ''.join(
+            '<li><strong>' + escape(ANNOTATION_LABELS[a['category']]) + '</strong> · ' +
+            escape(essay[a['start']:a['end']]) + '：' + escape(a['note']) + '</li>' for a in annotations) + '</ul>'
+    return f'<article class="annotated-panel"><p class="annotation-note">{escape(note)}</p><div class="annotated-body">' + "".join(chunks) + '</div>' + details + '</article>'
 
 
 def sentence_spans(text: str) -> list[tuple[int, int]]:
@@ -116,16 +129,26 @@ def score_cards(scoring: dict | None) -> str:
     if scoring is None:
         return EMPTY_CARDS
     cards = []
+    anchors = {
+        'cohesion': ('内容联系松散，顺序难以跟随，缺少必要衔接。', '整体顺序基本清楚，部分过渡生硬或指代不够清晰。', '结构清晰，段落与观点衔接自然，指代明确。'),
+        'syntax': ('句子结构单一或频繁残缺，影响理解。', '能使用简单句及部分复杂句，结构有一定变化。', '句式丰富，复杂结构运用灵活且清楚。'),
+        'vocabulary': ('词汇范围有限，反复使用简单词，选词问题影响理解。', '词汇基本满足表达需要，偶有重复或选词不准。', '词汇丰富、准确，能表达细微含义。'),
+        'phraseology': ('搭配、短语或习惯表达经常不自然，影响意思。', '常用搭配基本自然，部分表达生硬或不够贴切。', '搭配与短语自然、贴切，表达流畅。'),
+        'grammar': ('语法错误频繁，如时态、主谓一致等，明显影响理解。', '基本语法大体正确，仍有错误但通常不妨碍理解。', '语法控制稳定，错误很少且不影响表达。'),
+        'conventions': ('拼写、标点或大小写问题频繁，妨碍阅读。', '书写规范基本正确，存在少量拼写或标点问题。', '拼写、标点、大小写等规范准确，极少疏漏。'),
+    }
     for key, label in DIMENSIONS.items():
         score = scoring["scores"][key]
         cards.append(
-            f'<div class="score-card"><span>{label}</span><small>{key}</small>'
-            f'<strong>{score:g}<em> / 5</em></strong>'
-            f'<div class="score-track"><i style="width:{score / 5 * 100:g}%"></i></div></div>'
+            f'<div class="score-card"><details><summary><span>{label}</span>'
+            f'<strong>{score:g}<em> / 5</em></strong><span class="rubric-toggle">评分标准</span></summary>'
+            '<div class="score-rubric">' + ''.join(f'<p><b>{n}分：</b>{escape(text)}</p>'
+                for n, text in zip((1,3,5), anchors[key])) +
+            '<p class="score-note">2分、4分及小数表示相邻水平之间的表现。这是维度标准的通俗说明，不是本篇得分的逐项解释。</p></div></details></div>'
         )
     return '<div class="score-grid">' + "".join(cards) + (
         '</div><p class="score-note">六维范围 1–5，保留原始小数；'
-        '不取整、不截断、不另造综合分。</p>'
+        '不取整、不截断、不另造综合分。点击每维分数旁的箭头展开评分标准，无需额外模型调用。</p>'
     )
 
 

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def collect_backend_sources(app):
     for name in ('app_paths.py', 'inference/__init__.py', 'inference/context.py',
                  'inference/schema.py', 'inference/model_pipeline.py', 'inference/worker_daemon.py',
-                 'inference/llama_backend.py', 'scripts/model_worker.py'):
+                 'inference/llama_backend.py', 'inference/annotations.py', 'scripts/model_worker.py'):
         destination = app / 'backend' / name
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / name, destination)

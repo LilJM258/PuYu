@@ -1,0 +1,46 @@
+{
+  "model_id": "Qwen/Qwen3-1.7B",
+  "model_group": "C",
+  "model_path": "models/Qwen3-1.7B",
+  "adapter_path": "models/C",
+  "revision": "main",
+  "cache_dir": ".cache/huggingface",
+  "local_files_only": true,
+  "device": "cuda",
+  "context_tokens": 24576,
+  "max_new_tokens": {
+    "scoring": 192,
+    "feedback": 768,
+    "correction": 1024
+  },
+  "max_time_seconds": 600,
+  "max_review_seconds": 1800,
+  "max_essay_words": 20000,
+  "correction_chunk_words": 250,
+  "adaptive_correction_budget": true,
+  "prefill_chunk_tokens": 512,
+  "gpu_memory_fraction": 0.8,
+  "merge_adapter_for_inference": true,
+  "persistent_worker": true,
+  "runtime_python": "runtime/python.exe",
+  "worker_path": "scripts/model_worker.py",
+  "inference_engine": "llama_cpp",
+  "native_server_path": "runtime/llama-server.exe",
+  "native_model_path": "runtime/model-C-bf16.gguf",
+  "native_version": "b12774",
+  "model_profiles": {
+    "A": {
+      "model_group": "A",
+      "adapter_path": "",
+      "merge_adapter_for_inference": false,
+      "native_model_path": "runtime/model-A-bf16.gguf",
+      "native_model_sha256": ""
+    },
+    "B": {
+      "model_group": "B",
+      "adapter_path": "models/B",
+      "native_model_path": "runtime/model-B-bf16.gguf",
+      "native_model_sha256": ""
+    }
+  }
+}

@@ -67,7 +67,8 @@ def main():
         import torch
         torch.set_num_threads(4)
     from inference.model_pipeline import generate_review
-    report = generate_review(request["essay"], request["tasks"])
+    report = generate_review(request["essay"], request["tasks"],
+                             include_annotations=request.get('include_annotations', False))
     report["model_info"].update({"torch_version": torch.__version__ if torch else None,
                                "cuda_version": torch.version.cuda if torch else None,
                                "gpu_name": torch.cuda.get_device_name() if torch and torch.cuda.is_available() else None,

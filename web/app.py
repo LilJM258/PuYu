@@ -54,7 +54,10 @@ def empty_outputs(status="等待操作：载入样例或输入作文，再生成
     return status, EMPTY_CARDS, "", "", "", None
 
 
-def review(essay, mode=TEAM_MODE, scoring_json="", feedback_json="", correction_json="", requested_tasks=None):
+def review(essay, mode=TEAM_MODE, scoring_json="", feedback_json="", correction_json="", requested_tasks=None, include_annotations=False):
+    selected_group = mode[-1] if mode in ('模型 A', '模型 B', '模型 C') else None
+    if selected_group:
+        mode = LOCAL_MODE
     started = perf_counter()
     team_report = None
     model_report = None
@@ -62,7 +65,7 @@ def review(essay, mode=TEAM_MODE, scoring_json="", feedback_json="", correction_
     validation_seconds = {}
     try:
         if mode == LOCAL_MODE:
-            config = load_model_config()
+            config = load_model_config(selected_group) if selected_group else load_model_config()
             check_essay(essay, max_words=config['max_essay_words'], max_chars=MAX_MODEL_ESSAY_CHARS)
         else:
             check_essay(essay)
@@ -74,7 +77,9 @@ def review(essay, mode=TEAM_MODE, scoring_json="", feedback_json="", correction_
         elif mode == LOCAL_MODE:
             if requested_tasks is not None and not requested_tasks:
                 raise ValueError("请至少选择一个本地模型任务。")
-            model_report = model_pipeline.generate_review(essay, tasks=requested_tasks)
+            model_report = (model_pipeline.generate_review(essay, tasks=requested_tasks, include_annotations=include_annotations, model_group=selected_group)
+                            if selected_group else model_pipeline.generate_review(essay, tasks=requested_tasks, include_annotations=True)
+                            if include_annotations else model_pipeline.generate_review(essay, tasks=requested_tasks))
             raw = model_report["raw_outputs"]
         elif mode == MOCK_MODE:
             raw = fixture_outputs(essay)
@@ -126,6 +131,14 @@ def review(essay, mode=TEAM_MODE, scoring_json="", feedback_json="", correction_
     }
     if model_report is not None:
         report["model_report"] = model_report
+        if 'annotation_report' in model_report:
+            report['annotation_report'] = model_report['annotation_report']
+            annotation = report['annotation_report']
+            status += (f"\n三色标注：{len(annotation['annotations'])}处，完成 "
+                       f"{annotation['completed_chunks']}/{annotation['total_chunks']} 段；"
+                       f"跳过 {len(annotation.get('rejected', []))} 条无法可靠定位的引用。")
+            if annotation.get('errors'):
+                status += '\n三色标注部分失败或未完成，请查看原文标注区与导出记录。'
         group = model_report["model_info"]["model_group"]
         status += f"\n实际模型组别 {group}，请结合原始输出核验批改质量。"
         plan = model_report.get('context', {}).get('correction', {})
@@ -202,6 +215,13 @@ def invalidate_input(essay, mode):
     return (*empty_outputs("输入已变更，请重新生成报告。"), original_preview(essay, mode))
 
 
+def completed_preview(report, essay, mode):
+    if report and report.get('essay') == essay and 'annotation_report' in report:
+        annotation = report['annotation_report']
+        return annotated_original(essay, annotation['annotations'], model_report=annotation)
+    return original_preview(essay, mode)
+
+
 def load_example(label):
     if label == MODEL_EXAMPLE_LABEL:
         return TEAM_EXAMPLE, "", "", "", LOCAL_MODE, *empty_outputs(
@@ -231,85 +251,62 @@ def initial_output_mode(config):
 
 
 def build_app():
-    config, profile = model_profile()
-    initial_mode = initial_output_mode(config)
-    local_default = initial_mode == LOCAL_MODE
-    choices = [TEAM_EXAMPLE_LABEL, MODEL_EXAMPLE_LABEL, *(item["label"] for item in examples())]
-    with gr.Blocks(title="Essay Lab · SRP 英语作文批改", analytics_enabled=False) as demo:
-        gr.HTML('''<header class="hero"><div class="eyebrow">SRP / ESSAY LAB</div>
-          <h1>英语作文批改工作台</h1><p>六维评分 · 总体反馈 · 修改建议</p>
-          <div class="hero-tags"><span>Qwen3-1.7B</span><span>本地模型批改</span>
-          <span>分任务计时 · 输入长度校验</span></div></header>''')
-        gr.Markdown(profile, elem_id="model-profile")
+    config, _ = model_profile()
+    default_group = config['model_group'] if config and config['model_group'] in ('A','B','C') else 'A'
+    with gr.Blocks(title="英语作文批改工作台", analytics_enabled=False) as demo:
+        gr.HTML('<header class="hero"><h1>英语作文批改工作台</h1><p>输入作文 · 六维评分 · 反馈与纠错</p></header>')
         with gr.Tabs():
             with gr.Tab("批改工作台"):
+                gr.Markdown("### 01 / 作文输入")
+                mode = gr.Radio(['模型 A', '模型 B', '模型 C'], value='模型 '+default_group, label="输出来源", elem_id="output-mode")
+                gr.Markdown("A：原始模型；B：原始数据微调；C：加入教师数据微调。首次加载或切换模型需要准备时间。")
+                essay = gr.Textbox(label="英文作文", lines=9, max_lines=25, placeholder="在这里粘贴或输入作文…", elem_id="essay-input")
+                length_info = gr.HTML(input_summary('', LOCAL_MODE), elem_id="input-limit")
+                requested_tasks = gr.CheckboxGroup([(label, task) for task,label in TASK_LABELS.items()], value=list(TASK_LABELS), label="生成内容", elem_id="model-tasks")
+                include_annotations = gr.Checkbox(value=True, label="同时生成原文三色标注（增加生成时间）", elem_id="enable-annotations")
+                scoring_json, feedback_json, correction_json = (gr.State('') for _ in range(3))
+                submit = gr.Button("生成批改报告", variant="primary", elem_id="review-button")
+                clear = gr.Button("清空")
+                gr.Markdown("长作文不截断；超出上下文预算或生成失败时会提示，并保留可导出的失败记录。")
+                status = gr.Textbox(value="输入作文并生成报告。", label="处理状态", lines=3, interactive=False, elem_id="report-status")
+                timings = gr.HTML(timing_html(None), elem_id="generation-timing")
+                gr.Markdown("### 02 / 六维评分")
+                cards = gr.HTML(EMPTY_CARDS, elem_id="scores")
+                gr.Markdown("### 03 / 总体反馈")
+                feedback = gr.Textbox(label="反馈内容", lines=8, interactive=False, elem_id="feedback-output")
+                gr.Markdown("### 04 / 原文标注")
                 gr.HTML(COLOR_LEGEND, elem_id="color-legend")
-                with gr.Row(equal_height=False, elem_id="workspace-row"):
-                    with gr.Column(scale=5, min_width=300, elem_id="input-column"):
-                        gr.Markdown("### 01 / 作文输入\n先选择输出来源。本地模型分任务生成，演示样例用于检查布局和颜色。")
-                        example = gr.Dropdown(choices, value=MODEL_EXAMPLE_LABEL if local_default else TEAM_EXAMPLE_LABEL, label="联调 / 展示案例", elem_id="example-picker")
-                        load = gr.Button("载入样例", size="sm")
-                        essay = gr.Textbox(label="英文作文（可编辑）", lines=7, max_lines=20,
-                            placeholder="输入作文，或载入接口示例…", elem_id="essay-input")
-                        length_info = gr.HTML(input_summary("", initial_mode), elem_id="input-limit")
-                        gr.Markdown("#### 原文颜色标注")
-                        original_marks = gr.HTML(EMPTY_PREVIEW, elem_id="original-annotations")
-                        mode = gr.Radio([TEAM_MODE, LOCAL_MODE, MOCK_MODE, JSON_MODE], value=initial_mode, label="输出来源", elem_id="output-mode")
-                        requested_tasks = gr.CheckboxGroup(
-                            [(label, task) for task, label in TASK_LABELS.items()],
-                            value=list(TASK_LABELS), label="本地模型需要生成的任务", elem_id="model-tasks")
-                        with gr.Accordion("接口 JSON 联调 / 三个独立任务", open=False):
-                            gr.Markdown("此区域用于独立任务 JSON 联调，允许留空；不改变团队整份报告接口。")
-                            scoring_json = gr.Code(language="json", label="评分 JSON", lines=7, interactive=True, elem_id="scoring-json")
-                            feedback_json = gr.Code(language="json", label="反馈 JSON（LEAF）", lines=5, interactive=True, elem_id="feedback-json")
-                            correction_json = gr.Code(language="json", label="纠错 JSON", lines=5, interactive=True, elem_id="correction-json")
-                        with gr.Row():
-                            submit = gr.Button("生成批改报告", variant="primary", elem_id="review-button")
-                            clear = gr.Button("清空")
-                        gr.Markdown("长作文按实际 token 预算检查，原文不截断。长文纠错会自动分段，耗时随字数增长；可先只选评分和反馈。任何分段失败都会保留原始回答，不展示残缺的纠正全文。")
-                    with gr.Column(scale=7, min_width=300, elem_id="report-column"):
-                        gr.Markdown("### 02 / 六维评分")
-                        status = gr.Textbox(value=empty_outputs()[0], label="处理状态", lines=4, interactive=False, elem_id="report-status")
-                        timings = gr.HTML(timing_html(None), elem_id="generation-timing")
-                        cards = gr.HTML(EMPTY_CARDS, elem_id="scores")
-                        gr.Markdown("### 03 / 总体反馈\n团队模式显示 overall_feedback；独立任务联调直接显示 feedback 字符串。")
-                        feedback = gr.Textbox(label="反馈原文", lines=8, interactive=False, elem_id="feedback-output")
-                gr.Markdown("### 04 / 完整纠正文本\n只有接口或联调输入实际提供全文时才显示，蓝底标出变化的整句。")
+                original_marks = gr.HTML(EMPTY_PREVIEW, elem_id="original-annotations")
+                gr.Markdown("### 05 / 完整纠正文本")
                 correction = gr.HTML(elem_id="correction-output")
                 edits = gr.HTML(elem_id="team-edits")
-                with gr.Accordion("结构化结果 / 原始成功及失败输出", open=False):
-                    report_json = gr.JSON(label="原始团队报告与展示层校验结果", elem_id="report-json")
-                with gr.Row():
-                    export_button = gr.Button("导出本次报告")
-                    report_file = gr.File(label="批改记录 JSON", interactive=False)
+                export_button = gr.Button("导出本次报告")
+                report_file = gr.File(label="批改记录 JSON", interactive=False)
+                with gr.Accordion("查看原始结果与失败记录", open=False):
+                    report_json = gr.JSON(label="结构化报告", elem_id="report-json")
                 outputs = [status, cards, feedback, correction, edits, report_json]
-                inputs = [essay, mode, scoring_json, feedback_json, correction_json, requested_tasks]
-                load.click(load_example, example, [essay, scoring_json, feedback_json, correction_json, mode, *outputs], api_name="load_example")
-                controls = [essay, mode, requested_tasks, example, load, clear, submit]
-                running = submit.click(
-                    lambda source: [gr.update(interactive=False) if source == LOCAL_MODE else gr.skip() for _ in controls] + [None],
-                    mode, [*controls, report_file], queue=False, api_visibility="undocumented")
+                inputs = [essay, mode, scoring_json, feedback_json, correction_json, requested_tasks, include_annotations]
+                controls = [essay, mode, requested_tasks, include_annotations, clear, submit]
+                running = submit.click(lambda: [gr.update(interactive=False) for _ in controls]+[None], outputs=[*controls, report_file], queue=False)
                 finished = running.then(review, inputs, outputs, api_name="review", concurrency_limit=1)
-                finished.then(
-                    lambda source: [gr.update(interactive=True) if source == LOCAL_MODE else gr.skip() for _ in controls],
-                    mode, controls, queue=False, api_visibility="undocumented")
+                finished.then(lambda: [gr.update(interactive=True) for _ in controls], outputs=controls, queue=False)
                 report_json.change(timing_html, report_json, timings, queue=False)
-                report_json.change(input_summary, [essay, mode], length_info, queue=False)
+                finished.then(completed_preview, [report_json, essay, mode], original_marks, queue=False)
+                report_json.change(completed_preview, [report_json, essay, mode], original_marks, queue=False)
                 export_button.click(export_report, report_json, report_file, api_name="export_report")
                 clear.click(clear_all, outputs=[essay, scoring_json, feedback_json, correction_json, *outputs], api_name="clear_all")
-                for component in inputs:
-                    component.change(invalidate_input, inputs=[essay, mode], outputs=[*outputs, original_marks],
-                        api_visibility="undocumented", queue=False)
-                    component.change(lambda: None, outputs=report_file, queue=False, api_visibility="undocumented")
+                for component in (essay, mode, requested_tasks, include_annotations):
+                    component.change(invalidate_input, inputs=[essay, mode], outputs=[*outputs, original_marks], queue=False)
+                    component.change(lambda: None, outputs=report_file, queue=False)
                 for component in (essay, mode):
-                    component.change(input_summary, [essay, mode], length_info, queue=False)
+                    component.change(lambda text: input_summary(text, LOCAL_MODE), essay, length_info, queue=False)
             with gr.Tab("人工反馈评价", render_children=True) as human_tab:
                 gr.Markdown("### 当前反馈人工复核\n先在批改工作台生成真实模型反馈。四项质量评分由评价者填写，与作文的六维分数分别管理。此页会显示模型来源，属于署名系统复核；正式双人盲评使用独立匿名材料。")
-                with gr.Row():
+                with gr.Column():
                     review_essay = gr.Textbox(label="本次作文", lines=8, interactive=False, elem_id="review-essay")
                     review_feedback = gr.Textbox(label="本次反馈 / 失败原始输出", lines=8, interactive=False, elem_id="review-feedback")
                 rater = gr.Textbox(label="评价者编号", placeholder="例如 reviewer-01")
-                with gr.Row():
+                with gr.Column():
                     accuracy = gr.Number(label="问题识别准确性（1–5）", value=None)
                     specificity = gr.Number(label="建议具体性（1–5）", value=None)
                     validity = gr.Number(label="修改有效性（1–5；不适用可留空）", value=None)
@@ -333,22 +330,7 @@ def build_app():
                     [review_file, review_status], api_name="save_human_review")
                 gr.Markdown((ROOT / "evaluation/human/rubric.md").read_text(encoding="utf-8"))
             with gr.Tab("使用说明"):
-                gr.Markdown('''### 作文批改演示
-
-已配置模型 B/C 时默认使用本地模型；未配置时使用团队模拟接口 `inference.mock_api.mock_generate_review(essay_text)`。
-“本地模型（Qwen）”调用共享的 `inference.model_pipeline.generate_review`，分别执行评分、LEAF 反馈与纠错。
-本机模型身份在页面顶部和导出报告中显示。模型 B/C 使用官方 Qwen3-1.7B 加对应 Adapter，关闭 thinking，并从实际分词器核对结束符；原始回答和失败均保留。
-
-“展示样例（非接口）”用于颜色与布局验证，载入展示样例会明确切换到此模式。
-“接口 JSON 联调”用于独立评分、LEAF 反馈与全文纠错数据检查，不更改团队接口或训练标签。
-
-原文红黄绿为展示样例人工标注；蓝色只表示全文的句子差异，不判断修改质量。
-模拟响应可能不适用于任意作文，局部建议的引用是否存在会单独显示。
-
-最多载入 300 词，原文不会自动截断。本地推理会额外验证真实 tokenizer 下的输入和输出预算。
-评分、反馈、纠错分别显示实际生成秒数，首次模型加载单列。模拟与 JSON 联调仅统计页面处理和校验耗时。
-导出的 JSON 保存原始输出、任务失败、模型组别、词数和计时，可用于后续人工评测交接。
-''')
+                gr.Markdown("选择模型 A、B 或 C，输入作文后生成报告。六维分数保留小数；点击分数旁箭头查看1、3、5分的标准说明，不额外调用模型。红色仅表示单词拼写错误或明显语法错误，偏题、论据、逻辑、结构及文体问题不标红，黄色表示可选改进，绿色表示亮点；蓝色表示纠正文本中有改动的句子。三色判断仍可能有误，可查看原因复核。原始输出、模型身份、计时和失败记录可随报告导出。")
         gr.HTML('<footer class="lab-footer">ESSAY LAB · 分任务推理与人工评价 / 演示样例单独标记</footer>')
     return demo
 

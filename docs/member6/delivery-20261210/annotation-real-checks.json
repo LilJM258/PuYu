@@ -1,0 +1,29 @@
+{
+  "clear_grammar": {
+    "status": "success",
+    "red_count": 2,
+    "red_types": [
+      "grammar",
+      "grammar"
+    ],
+    "rejected": 0,
+    "seconds": 2.691087900020648
+  },
+  "correct_but_off_topic": {
+    "status": "success",
+    "red_count": 0,
+    "red_types": [],
+    "rejected": 1,
+    "seconds": 5.511208500014618
+  },
+  "mixed": {
+    "status": "success",
+    "red_count": 1,
+    "red_types": [
+      "spelling"
+    ],
+    "rejected": 2,
+    "seconds": 2.036767299985513
+  },
+  "limits": "仅验证标注范围及防误判过滤；实测仍有语法漏报及解释/替换不准确，未证明模型语法判断完全可靠。原始回答全部保留。"
+}
