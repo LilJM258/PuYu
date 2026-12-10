@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1200" height="350" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1200 350" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1200" height="350"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-350)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="35" y="310" style="font-family: SimHei; font-size: 25px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,620) scale(1,-1)">本轮反馈质量评价与人工抽查流程</text>
+			<rect x="25" y="105" width="265" height="155" rx="9" ry="9" style="stroke: rgb(71%,78%,82%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="115.5" y="225" style="font-family: SimHei; font-size: 21px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,450) scale(1,-1)">冻结材料</text>
+			<text x="85.25" y="187" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,374) scale(1,-1)">20篇作文 × A/B/C</text>
+			<text x="106.5" y="158" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,316) scale(1,-1)">60份匿名输出</text>
+			<path d="M 295,183 L 314,183 Z" style="stroke: rgb(12%,36%,51%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="314 183, 303 189, 303 177" style="stroke: rgb(12%,36%,51%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,36%,51%); fill-rule: evenodd;"/>
+			<rect x="320" y="105" width="265" height="155" rx="9" ry="9" style="stroke: rgb(71%,78%,82%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="400.0" y="225" style="font-family: SimHei; font-size: 21px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,450) scale(1,-1)">AI质量评价</text>
+			<text x="367.5" y="187" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,374) scale(1,-1)">53份有效输出四维评分</text>
+			<text x="380.25" y="158" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,316) scale(1,-1)">7份格式失败不评分</text>
+			<path d="M 590,183 L 609,183 Z" style="stroke: rgb(12%,36%,51%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="609 183, 598 189, 598 177" style="stroke: rgb(12%,36%,51%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,36%,51%); fill-rule: evenodd;"/>
+			<rect x="615" y="105" width="265" height="155" rx="9" ry="9" style="stroke: rgb(71%,78%,82%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="689.75" y="225" style="font-family: SimHei; font-size: 21px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,450) scale(1,-1)">6号实际抽查</text>
+			<text x="675.25" y="187" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,374) scale(1,-1)">5份：3确认／2修改</text>
+			<text x="688.0" y="158" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,316) scale(1,-1)">无第二位评价者</text>
+			<path d="M 885,183 L 904,183 Z" style="stroke: rgb(12%,36%,51%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="904 183, 893 189, 893 177" style="stroke: rgb(12%,36%,51%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,36%,51%); fill-rule: evenodd;"/>
+			<rect x="910" y="105" width="265" height="155" rx="9" ry="9" style="stroke: rgb(71%,78%,82%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="990.0" y="225" style="font-family: SimHei; font-size: 21px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,450) scale(1,-1)">修订与归档</text>
+			<text x="966.0" y="187" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,374) scale(1,-1)">2份采纳＋1份AI复查</text>
+			<text x="957.5" y="158" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,316) scale(1,-1)">初评、原件、修订分存</text>
+			<text x="35" y="55" style="font-family: SimHei; font-size: 18px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,110) scale(1,-1)">AI评分与辅助抽查分开记录；不报告双人一致性，不把抽查数量当成全量真人复核。</text>
+		</g>
+	</g>
+</svg>

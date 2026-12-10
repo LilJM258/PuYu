@@ -1,0 +1,15 @@
+{
+  "output_id": "output_000002",
+  "original_export_status": "pending",
+  "effective_status": "commented",
+  "original_scores_missing": true,
+  "retained_scores": [
+    2,
+    4,
+    2,
+    4
+  ],
+  "user_confirmation": "只补充意见，分数保持 2／4／2／4",
+  "confirmation_date": "2026-12-10",
+  "note": "原始JSON不修改；reviewed_at原为空，保留为空；recorded_at仅为合并时间，非伪造抽查时间。"
+}

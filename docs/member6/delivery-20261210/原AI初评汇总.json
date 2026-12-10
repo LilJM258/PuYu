@@ -1,0 +1,43 @@
+{
+  "total": 30,
+  "valid": 27,
+  "failed": 3,
+  "failure_rate": 0.1,
+  "dimensions": {
+    "problem_accuracy_1_5": {
+      "n": 27,
+      "mean": 3.185185185185185,
+      "sample_sd": 1.075497632119735,
+      "not_applicable": 0
+    },
+    "suggestion_specificity_1_5": {
+      "n": 27,
+      "mean": 4.148148148148148,
+      "sample_sd": 0.9488334418036183,
+      "not_applicable": 0
+    },
+    "edit_validity_1_5": {
+      "n": 27,
+      "mean": 3.259259259259259,
+      "sample_sd": 1.19590945735847,
+      "not_applicable": 0
+    },
+    "faithfulness_1_5": {
+      "n": 27,
+      "mean": 4.2592592592592595,
+      "sample_sd": 0.7642287511246774,
+      "not_applicable": 0
+    }
+  },
+  "claims": {
+    "valid": 40,
+    "invalid": 22,
+    "uncertain": 14
+  },
+  "claim_scope": "逐条核验明确语言修改或可执行建议；一般性赞扬作为四维证据，不进入逐项分母；一条诊断连同改法及解释算一项；同一位置多个候选合为一项；格式失败不拆内容判断；比例仅限这76条建议。",
+  "selected_claim_error_rate": 0.3548387096774194,
+  "human_reviewed": 0,
+  "no_second_rater": true,
+  "source_sha256": "0ec0684643eba5a8352bf96367f2d33acfc8d91e8a35b7dfea20f6694b8d7fd5",
+  "ratings_sha256": "040909c5f9e22222c45e5afc290a0d59ea9826079e4fe121cda7f706753b4c62"
+}

@@ -1,0 +1,1159 @@
+{
+  "schema_version": "puyu-ai-plus-human-audit-v1",
+  "source_sha256": "0ec0684643eba5a8352bf96367f2d33acfc8d91e8a35b7dfea20f6694b8d7fd5",
+  "ratings_sha256": "040909c5f9e22222c45e5afc290a0d59ea9826079e4fe121cda7f706753b4c62",
+  "exported_at": "2026-12-10T05:53:47.600Z",
+  "rater_id": "6",
+  "evaluation_method": "AI初评+人工抽查，无第二位评价者",
+  "records": [
+    {
+      "output_id": "output_000001",
+      "sample_id": "leaf:924317a6cabaea8e6ca95eca",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 4,
+        "suggestion_specificity_1_5": 4,
+        "edit_validity_1_5": 5,
+        "faithfulness_1_5": 5
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "valid",
+          "evidence": "反馈：automated vehicles such as cars, buses, and trucks.；原文：automated vehicles like cars, buses and trucks",
+          "feedback_quote": "automated vehicles such as cars, buses, and trucks.",
+          "essay_quote": "automated vehicles like cars, buses and trucks",
+          "reason": "such as可用于正式列举；like原本也可用，不是必改项。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：by gaining access to the storage systems；原文：just by successfully accessing the storage systems",
+          "feedback_quote": "by gaining access to the storage systems",
+          "essay_quote": "just by successfully accessing the storage systems",
+          "reason": "替换更简练，保留入侵系统的含义。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000002",
+      "sample_id": "leaf:556239de08387bc7fa3dd85c",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 2,
+        "suggestion_specificity_1_5": 4,
+        "edit_validity_1_5": 2,
+        "faithfulness_1_5": 4
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：students are increasingly favored.；原文：students all over the world are starting to be favored more in computer-based subjects instead",
+          "feedback_quote": "students are increasingly favored.",
+          "essay_quote": "students all over the world are starting to be favored more in computer-based subjects instead",
+          "reason": "替换仍是学生被偏爱，未表达学生偏好计算机类科目的上下文意思。"
+        },
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：R&D activities；原文：they won't have any R&D activities",
+          "feedback_quote": "R&D activities",
+          "essay_quote": "they won't have any R&D activities",
+          "reason": "R&D是research and development的通用缩写；展开可帮助读者，但称其不常用并据此纠错不成立。"
+        },
+        {
+          "judgment": "uncertain",
+          "evidence": "反馈：Ensure consistent verb tenses and check subject-verb agreement throughout.；原文：students all over the world",
+          "feedback_quote": "Ensure consistent verb tenses and check subject-verb agreement throughout.",
+          "essay_quote": "students all over the world",
+          "reason": "没有给出待修的具体动词，不能逐项核实该泛化诊断。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "原文很多表述过于绝对、片面，it is more serious than most people think because it is detrimental to society过于绝对地说对社会有害，而且后文里对于“对社会有害”这一观点也没有做很好的阐释、论证， they won't have any R&D activities这一点阐释也缺乏论据，没有任何事实依据支撑“选择计算机学科的同学不会参加任何科研活动”，而且这一观点本身也过于绝对与片面。对于这些论证支撑性不足、观点过于绝对片面的明显错误，反馈中却没有任何提及",
+        "rater_id": "6",
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000003",
+      "sample_id": "leaf:4645f07ad93c3cd987bcb631",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 4,
+        "suggestion_specificity_1_5": 5,
+        "edit_validity_1_5": 3,
+        "faithfulness_1_5": 5
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "valid",
+          "evidence": "反馈：its's；原文：each one has its's own appeal",
+          "feedback_quote": "its's",
+          "essay_quote": "each one has its's own appeal",
+          "reason": "所有格its不带撇号和s。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：branch.；原文：the biggest brach",
+          "feedback_quote": "branch.",
+          "essay_quote": "the biggest brach",
+          "reason": "brach在此为branch的拼写错误。"
+        },
+        {
+          "judgment": "uncertain",
+          "evidence": "反馈：more relevantly；原文：which a children can profit in a more relevant way",
+          "feedback_quote": "more relevantly",
+          "essay_quote": "which a children can profit in a more relevant way",
+          "reason": "原短语可以成立；改成more relevantly不明显更自然，且整个从句仍有问题。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000004",
+      "sample_id": "leaf:c5b5c6929544a7a5a7369d21",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 3,
+        "suggestion_specificity_1_5": 3,
+        "edit_validity_1_5": 4,
+        "faithfulness_1_5": 4
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "uncertain",
+          "evidence": "反馈：repetition of \"roads\" in the second paragraph, which may cause confusion；原文：Roads are deserved more financial support",
+          "feedback_quote": "repetition of \"roads\" in the second paragraph, which may cause confusion",
+          "essay_quote": "Roads are deserved more financial support",
+          "reason": "核心名词可重复保持指代清晰；未说明哪一次重复实际造成混乱。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：more and more people are choosing drive to work；原文：more and more people are choosing drive to work",
+          "feedback_quote": "more and more people are choosing drive to work",
+          "essay_quote": "more and more people are choosing drive to work",
+          "reason": "choose后需不定式等结构，指出此处确有根据，但未提供完整修复。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000005",
+      "sample_id": "leaf:aa9640e1996574178c004bd8",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 3,
+        "suggestion_specificity_1_5": 5,
+        "edit_validity_1_5": 3,
+        "faithfulness_1_5": 4
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "valid",
+          "evidence": "反馈：not the best way to understand a nation；原文：not the method to comprehend a nation",
+          "feedback_quote": "not the best way to understand a nation",
+          "essay_quote": "not the method to comprehend a nation",
+          "reason": "way to understand更自然，后文也使用best method；属于可选润色。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：it would be wrong to assume；原文：it would be wrong to reckon",
+          "feedback_quote": "it would be wrong to assume",
+          "essay_quote": "it would be wrong to reckon",
+          "reason": "assume可作为更中性的正式表达，不表示reckon本身语法错。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：keep them confined within the hotel area；原文：confine them within the hotel zone",
+          "feedback_quote": "keep them confined within the hotel area",
+          "essay_quote": "confine them within the hotel zone",
+          "reason": "area替换zone可更自然，基本意思未变。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：to enjoy these services；原文：to enjoy those services",
+          "feedback_quote": "to enjoy these services",
+          "essay_quote": "to enjoy those services",
+          "reason": "两种指示词都可能成立，反馈明确承认those正确；可选项。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：the idea that many tourists；原文：the notion that quite a few tourists",
+          "feedback_quote": "the idea that many tourists",
+          "essay_quote": "the notion that quite a few tourists",
+          "reason": "简化表达可行，不要求删除所有notion。"
+        },
+        {
+          "judgment": "uncertain",
+          "evidence": "反馈：more commonly used in academic writing；原文：for instance, quite a few hotels",
+          "feedback_quote": "more commonly used in academic writing",
+          "essay_quote": "for instance, quite a few hotels",
+          "reason": "for instance和for example均适用；未提供语料支持其频率比较，不能把此理由判定为事实。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：the knowledge they seek；原文：the knowledge they want",
+          "feedback_quote": "the knowledge they seek",
+          "essay_quote": "the knowledge they want",
+          "reason": "seek在此可用，属于文体选择。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：when they are in that area；原文：when they are in that zone",
+          "feedback_quote": "when they are in that area",
+          "essay_quote": "when they are in that zone",
+          "reason": "hotel area自然，意思基本不变。"
+        },
+        {
+          "judgment": "uncertain",
+          "evidence": "反馈：\"could\" is more appropriate；原文：harmful impacts may place pressure",
+          "feedback_quote": "\"could\" is more appropriate",
+          "essay_quote": "harmful impacts may place pressure",
+          "reason": "实际反馈用带引号的may/could；此处没有充分语境证明could更恰当。"
+        },
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：because they often don’t realize；原文：because sometimes they do not realize",
+          "feedback_quote": "because they often don’t realize",
+          "essay_quote": "because sometimes they do not realize",
+          "reason": "sometimes和often频率不同，未经依据强化频率。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000006",
+      "sample_id": "leaf:21c9a5e53565972a403f2b7d",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 3,
+        "suggestion_specificity_1_5": 5,
+        "edit_validity_1_5": 3,
+        "faithfulness_1_5": 3
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：color preferences；原文：the colour affections out side of domestic lives",
+          "feedback_quote": "color preferences",
+          "essay_quote": "the colour affections out side of domestic lives",
+          "reason": "诊断不自然是对的，但两个候选preferences/associations都不直接等于颜色的情绪影响，可能改变讨论对象。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：offices with relaxed color palettes.；原文：the relaxed shades offices",
+          "feedback_quote": "offices with relaxed color palettes.",
+          "essay_quote": "the relaxed shades offices",
+          "reason": "补出offices with ...能恢复结构，符合放松办公配色的上下文。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000007",
+      "sample_id": "leaf:1df92bd9c9d003188a00a3a4",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 2,
+        "suggestion_specificity_1_5": 3,
+        "edit_validity_1_5": 2,
+        "faithfulness_1_5": 4
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "valid",
+          "evidence": "反馈：as friends or foes；原文：as friends or enemies",
+          "feedback_quote": "as friends or foes",
+          "essay_quote": "as friends or enemies",
+          "reason": "enemies/foes均可，后者可选文体变化，非必要纠错。"
+        },
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：\"bond of friendship\" is better as \"bond of friendship\"；原文：the bond of friendship",
+          "feedback_quote": "\"bond of friendship\" is better as \"bond of friendship\"",
+          "essay_quote": "the bond of friendship",
+          "reason": "前后完全相同，不能构成改进。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：it is hard to describe in words.；原文：it is hard to describe it in words",
+          "feedback_quote": "it is hard to describe in words.",
+          "essay_quote": "it is hard to describe it in words",
+          "reason": "可把第一个it理解为指代bond的主语并删去重复宾语；原句也并非必错。"
+        },
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：the series *of* Harry Potter；原文：In the series of Harry Potter",
+          "feedback_quote": "the series *of* Harry Potter",
+          "essay_quote": "In the series of Harry Potter",
+          "reason": "原文of两侧已有空格；加Markdown斜体不是语法或空格修正。"
+        }
+      ],
+      "human_audit": {
+        "status": "confirmed",
+        "scores": {
+          "problem_accuracy_1_5": 2,
+          "suggestion_specificity_1_5": 3,
+          "edit_validity_1_5": 2,
+          "faithfulness_1_5": 4
+        },
+        "comment": "",
+        "rater_id": "6",
+        "reviewed_at": "2026-12-10T05:36:25.941Z"
+      }
+    },
+    {
+      "output_id": "output_000008",
+      "sample_id": "leaf:4b5d79e74425d6a4c8ac0b2f",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 2,
+        "suggestion_specificity_1_5": 2,
+        "edit_validity_1_5": 2,
+        "faithfulness_1_5": 4
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：\"Rather than reducing\" should be \"Rather than reducing\"；原文：rather than reducing climate change",
+          "feedback_quote": "\"Rather than reducing\" should be \"Rather than reducing\"",
+          "essay_quote": "rather than reducing climate change",
+          "reason": "没有改动，也没有需删的冠词。"
+        },
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：\"These types of energy\" should be \"these types of energy\"；原文：These types of energy",
+          "feedback_quote": "\"These types of energy\" should be \"these types of energy\"",
+          "essay_quote": "These types of energy",
+          "reason": "只有句首大小写差异，反馈的no article理由不对应实际冠词错误。"
+        },
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：\"Unless we prevent\" should be \"Unless we prevent\"；原文：Unless we prevent climate change",
+          "feedback_quote": "\"Unless we prevent\" should be \"Unless we prevent\"",
+          "essay_quote": "Unless we prevent climate change",
+          "reason": "原样重复，无冠词错误。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：a significant number of harmful effects.；原文：a lot of harmful impacts",
+          "feedback_quote": "a significant number of harmful effects.",
+          "essay_quote": "a lot of harmful impacts",
+          "reason": "effects搭配自然，属于可选书面语润色。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000009",
+      "sample_id": "leaf:488dc79c3183be7646ee76e4",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 2,
+        "suggestion_specificity_1_5": 3,
+        "edit_validity_1_5": 2,
+        "faithfulness_1_5": 4
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：using \"a\" or \"an\" depending on the specific problem；原文：The former problem",
+          "feedback_quote": "using \"a\" or \"an\" depending on the specific problem",
+          "essay_quote": "The former problem",
+          "reason": "the用于回指前述两问题是合理的，an problem不成立，建议未结合具体句法。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：ensure consistency in your vocabulary；原文：suburban areas",
+          "feedback_quote": "ensure consistency in your vocabulary",
+          "essay_quote": "suburban areas",
+          "reason": "检查suburban areas、regional areas、satellite cities所指是否一致是合理方向，但需要更具体的修改方案。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000010",
+      "sample_id": "leaf:7855bc590fde2502c9ded528",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 4,
+        "suggestion_specificity_1_5": 4,
+        "edit_validity_1_5": 3,
+        "faithfulness_1_5": 5
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "uncertain",
+          "evidence": "反馈：later in life；原文：their importance on the later of the students",
+          "feedback_quote": "later in life",
+          "essay_quote": "their importance on the later of the students",
+          "reason": "目标意思恢复合理，但仅替换引号部分会留下importance on later in life，需整句重构。"
+        },
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：more prepared for real-life challenges.；原文：The more prepared a student for the battle in practical life",
+          "feedback_quote": "more prepared for real-life challenges.",
+          "essay_quote": "The more prepared a student for the battle in practical life",
+          "reason": "直接替换所引结构会丢掉a student，且未补is；无法形成原比较关联句的完整前半句。"
+        }
+      ],
+      "human_audit": {
+        "status": "confirmed",
+        "scores": {
+          "problem_accuracy_1_5": 4,
+          "suggestion_specificity_1_5": 4,
+          "edit_validity_1_5": 3,
+          "faithfulness_1_5": 5
+        },
+        "comment": "",
+        "rater_id": "6",
+        "reviewed_at": "2026-12-10T05:53:47.020Z"
+      }
+    },
+    {
+      "output_id": "output_000011",
+      "sample_id": "leaf:3cf53efb970aece4466495ef",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 5,
+        "suggestion_specificity_1_5": 5,
+        "edit_validity_1_5": 5,
+        "faithfulness_1_5": 5
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "valid",
+          "evidence": "反馈：the cause of this phenomenon；原文：the cause of this phenomena",
+          "feedback_quote": "the cause of this phenomenon",
+          "essay_quote": "the cause of this phenomena",
+          "reason": "this要求单数，此处phenomenon正确。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：factories and transportation.；原文：Factories and transportations",
+          "feedback_quote": "factories and transportation.",
+          "essay_quote": "Factories and transportations",
+          "reason": "表示交通运输活动通常用不可数transportation。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：carbon footprint.；原文：lessen the greenhouse footprints",
+          "feedback_quote": "carbon footprint.",
+          "essay_quote": "lessen the greenhouse footprints",
+          "reason": "carbon footprint是与个人生活方式相符的自然表达。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000012",
+      "sample_id": "leaf:c1e667663dff188e0279e588",
+      "output_valid": false,
+      "ai_scores": {
+        "problem_accuracy_1_5": null,
+        "suggestion_specificity_1_5": null,
+        "edit_validity_1_5": null,
+        "faithfulness_1_5": null
+      },
+      "ai_claim_judgments": [],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000013",
+      "sample_id": "leaf:f6b2522ebd2b086a03d316f2",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 4,
+        "suggestion_specificity_1_5": 4,
+        "edit_validity_1_5": 4,
+        "faithfulness_1_5": 4
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "valid",
+          "evidence": "反馈：Risk-taking is essential for progress, but it requires careful navigation.；原文：taking a risk is usually presented as a good thing",
+          "feedback_quote": "Risk-taking is essential for progress, but it requires careful navigation.",
+          "essay_quote": "taking a risk is usually presented as a good thing",
+          "reason": "建议把分散中心凝练为明确论点，与文中风险和社会呈现的讨论相容。"
+        },
+        {
+          "judgment": "uncertain",
+          "evidence": "反馈：the transition between paragraphs could be smoother；原文：In our modern age we are faced with a new challenge",
+          "feedback_quote": "the transition between paragraphs could be smoother",
+          "essay_quote": "In our modern age we are faced with a new challenge",
+          "reason": "没有说明具体应在哪里或怎样衔接，改善方向不能完全核实。"
+        },
+        {
+          "judgment": "uncertain",
+          "evidence": "反馈：they should be supported more directly；原文：Take, by way of example, Thomas Edison.",
+          "feedback_quote": "they should be supported more directly",
+          "essay_quote": "Take, by way of example, Thomas Edison.",
+          "reason": "未说明缺的是事实来源还是与主张的关联，建议具体性有限。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：the conclusion needs a stronger closing sentence；原文：While this is a great way to popularize an idea it also shows the need to",
+          "feedback_quote": "the conclusion needs a stronger closing sentence",
+          "essay_quote": "While this is a great way to popularize an idea it also shows the need to",
+          "reason": "确实应补全结尾；原文没有完成结论，反馈对此描述不够精确。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000014",
+      "sample_id": "leaf:a087b3132ea2685d5d59db24",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 4,
+        "suggestion_specificity_1_5": 5,
+        "edit_validity_1_5": 4,
+        "faithfulness_1_5": 5
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "valid",
+          "evidence": "反馈：It is proven,；原文：It is proved that children",
+          "feedback_quote": "It is proven,",
+          "essay_quote": "It is proved that children",
+          "reason": "proven可用，但proved也正确；按可选变体接受，不能当作错误证据。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：instead of that.；原文：in lieu of that",
+          "feedback_quote": "instead of that.",
+          "essay_quote": "in lieu of that",
+          "reason": "instead of that可使衔接更直白，属于可选表达。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：a sense of pressure；原文：it can be an airy pressure",
+          "feedback_quote": "a sense of pressure",
+          "essay_quote": "it can be an airy pressure",
+          "reason": "替换airy pressure不自然搭配的方向正确，a sense of pressure基本保留意思。"
+        }
+      ],
+      "human_audit": {
+        "status": "confirmed",
+        "scores": {
+          "problem_accuracy_1_5": 4,
+          "suggestion_specificity_1_5": 5,
+          "edit_validity_1_5": 4,
+          "faithfulness_1_5": 5
+        },
+        "comment": "",
+        "rater_id": "6",
+        "reviewed_at": "2026-12-10T05:33:38.694Z"
+      }
+    },
+    {
+      "output_id": "output_000015",
+      "sample_id": "leaf:7898440bf2ca06d2cd1cc855",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 3,
+        "suggestion_specificity_1_5": 3,
+        "edit_validity_1_5": 3,
+        "faithfulness_1_5": 4
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：repetition of \"public transportation\" in the second paragraph；原文：some would choose public transportation for remote purposes instead",
+          "feedback_quote": "repetition of \"public transportation\" in the second paragraph",
+          "essay_quote": "some would choose public transportation for remote purposes instead",
+          "reason": "正文第二段只出现一次该短语；不能以该段重复为现成问题。"
+        },
+        {
+          "judgment": "uncertain",
+          "evidence": "反馈：consider adding a transition sentence；原文：On the other hand, the policy may cause",
+          "feedback_quote": "consider adding a transition sentence",
+          "essay_quote": "On the other hand, the policy may cause",
+          "reason": "已有显式对比衔接；追加句可能有帮助，但没有具体内容可验证必要性或效果。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000016",
+      "sample_id": "leaf:ce3d5e09a7b1b6290481bbb6",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 1,
+        "suggestion_specificity_1_5": 4,
+        "edit_validity_1_5": 1,
+        "faithfulness_1_5": 2
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：a forward-looking perspective.；原文：this is a forward to a negative growth of humans today",
+          "feedback_quote": "a forward-looking perspective.",
+          "essay_quote": "this is a forward to a negative growth of humans today",
+          "reason": "把负面发展改成前瞻性视角，语义方向发生实质变化。"
+        },
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：should agree with；原文：This could effect when they would need emergency funds if future incidents happens.",
+          "feedback_quote": "should agree with",
+          "essay_quote": "This could effect when they would need emergency funds if future incidents happens.",
+          "reason": "problem不在所引原句中；effect不是与problem形成这种主谓一致关系，真正的incidents happens问题也未修复。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000017",
+      "sample_id": "leaf:06aa3e85db66937072940c14",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 3,
+        "suggestion_specificity_1_5": 5,
+        "edit_validity_1_5": 2,
+        "faithfulness_1_5": 4
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：\"occupied in\" should be \"occupy\"；原文：which has occupied in most news",
+          "feedback_quote": "\"occupied in\" should be \"occupy\"",
+          "essay_quote": "which has occupied in most news",
+          "reason": "按此替换得到has occupy，仍不成正确句法；应重构图片在新闻中的作用。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：precedence.；原文：prededence",
+          "feedback_quote": "precedence.",
+          "essay_quote": "prededence",
+          "reason": "正确识别并修正单词拼写，但原周边结构仍需重写。"
+        }
+      ],
+      "human_audit": {
+        "status": "confirmed",
+        "scores": {
+          "problem_accuracy_1_5": 3,
+          "suggestion_specificity_1_5": 5,
+          "edit_validity_1_5": 2,
+          "faithfulness_1_5": 4
+        },
+        "comment": "",
+        "rater_id": "6",
+        "reviewed_at": "2026-12-10T05:25:26.687Z"
+      }
+    },
+    {
+      "output_id": "output_000018",
+      "sample_id": "leaf:4d3a167672158e8d7ca0d102",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 5,
+        "suggestion_specificity_1_5": 5,
+        "edit_validity_1_5": 5,
+        "faithfulness_1_5": 5
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "valid",
+          "evidence": "反馈：occupation.；原文：their occputation",
+          "feedback_quote": "occupation.",
+          "essay_quote": "their occputation",
+          "reason": "修正拼写有效。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：aging-related frailty.；原文：infirmity due to age",
+          "feedback_quote": "aging-related frailty.",
+          "essay_quote": "infirmity due to age",
+          "reason": "与原文表达老年身体衰弱的意思相符；可选文体改进，不是硬性错误。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000019",
+      "sample_id": "leaf:8fc1217de51002afe86c69ed",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 2,
+        "suggestion_specificity_1_5": 4,
+        "edit_validity_1_5": 3,
+        "faithfulness_1_5": 4
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：the Ministry of the Environment\" (plural)；原文：the Ministry of Environment",
+          "feedback_quote": "the Ministry of the Environment\" (plural)",
+          "essay_quote": "the Ministry of Environment",
+          "reason": "加冠词the不是复数变化；两种机构名称写法须依正式名称，材料不足以强制修改。"
+        },
+        {
+          "judgment": "uncertain",
+          "evidence": "反馈：due to the consequences of irresponsible exploitation.；原文：also the aftermath of irresponsible exploitation and usage of natural resources",
+          "feedback_quote": "due to the consequences of irresponsible exploitation.",
+          "essay_quote": "also the aftermath of irresponsible exploitation and usage of natural resources",
+          "reason": "意思可大致相近，但反馈引用成in the aftermath而原文为the aftermath；整句替换方法及收益不清楚。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000020",
+      "sample_id": "leaf:073497ca68470acd9b18b9a4",
+      "output_valid": false,
+      "ai_scores": {
+        "problem_accuracy_1_5": null,
+        "suggestion_specificity_1_5": null,
+        "edit_validity_1_5": null,
+        "faithfulness_1_5": null
+      },
+      "ai_claim_judgments": [],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000021",
+      "sample_id": "leaf:875962b866ce5100c877f831",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 4,
+        "suggestion_specificity_1_5": 5,
+        "edit_validity_1_5": 4,
+        "faithfulness_1_5": 5
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "valid",
+          "evidence": "反馈：the main reason for this；原文：the main reason behind this",
+          "feedback_quote": "the main reason for this",
+          "essay_quote": "the main reason behind this",
+          "reason": "for this可用，behind this也可用；属于可选简化。"
+        },
+        {
+          "judgment": "uncertain",
+          "evidence": "反馈：it gives a message；原文：it gives out a message",
+          "feedback_quote": "it gives a message",
+          "essay_quote": "it gives out a message",
+          "reason": "修改未必更自然，未说明为何要去掉out，建议放回整句复核。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：in favour of the latter；原文：in favour of latter",
+          "feedback_quote": "in favour of the latter",
+          "essay_quote": "in favour of latter",
+          "reason": "latter在这里作名词性指代需有the。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：should only be an option；原文：dressing smartly should only be a chooice",
+          "feedback_quote": "should only be an option",
+          "essay_quote": "dressing smartly should only be a chooice",
+          "reason": "option修复拼写问题并保留应为自愿选择的意思。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000022",
+      "sample_id": "leaf:cf1e6b6711a459a4885eae9f",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 4,
+        "suggestion_specificity_1_5": 5,
+        "edit_validity_1_5": 4,
+        "faithfulness_1_5": 5
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "uncertain",
+          "evidence": "反馈：can be measured by several aspects.；原文：The success of a country could be seen in several aspects",
+          "feedback_quote": "can be measured by several aspects.",
+          "essay_quote": "The success of a country could be seen in several aspects",
+          "reason": "旨在改善表达，但by several aspects搭配仍生硬，提升程度不确定。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：a country cannot flourish without guaranteed human rights.；原文：A country cannot be flourished if the human rights are not guaranteed",
+          "feedback_quote": "a country cannot flourish without guaranteed human rights.",
+          "essay_quote": "A country cannot be flourished if the human rights are not guaranteed",
+          "reason": "flourish在此用不及物主动形式，保留原条件关系。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000023",
+      "sample_id": "leaf:1b7c5a18aae2170058e8ada5",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 2,
+        "suggestion_specificity_1_5": 4,
+        "edit_validity_1_5": 3,
+        "faithfulness_1_5": 4
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：using \"bicycle\" consistently for clarity；原文：the shortcomings of bicycles",
+          "feedback_quote": "using \"bicycle\" consistently for clarity",
+          "essay_quote": "the shortcomings of bicycles",
+          "reason": "泛指多辆自行车用复数正确，不能为了避免重复全篇强制单数。"
+        },
+        {
+          "judgment": "uncertain",
+          "evidence": "反馈：Examples such as those in the Netherlands and Germany.；原文：Stark examples of this could be seen in Netherlands and Germany",
+          "feedback_quote": "Examples such as those in the Netherlands and Germany.",
+          "essay_quote": "Stark examples of this could be seen in Netherlands and Germany",
+          "reason": "the Netherlands改进正确，但省掉could be seen后应检查与where及well exemplify的整句连接，不能只验片段。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000024",
+      "sample_id": "leaf:b80d84cd7fd131aeddb18e11",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 3,
+        "suggestion_specificity_1_5": 5,
+        "edit_validity_1_5": 3,
+        "faithfulness_1_5": 3
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：rock climbing\" or \"base jumping；原文：common sports and activities bringing a fit health. However",
+          "feedback_quote": "rock climbing\" or \"base jumping",
+          "essay_quote": "common sports and activities bringing a fit health. However",
+          "reason": "尤其base jumping属于高风险活动，放入这里会破坏普通运动与危险运动的转折。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：demonstrating courage.；原文：relaxing and showing themselves",
+          "feedback_quote": "demonstrating courage.",
+          "essay_quote": "relaxing and showing themselves",
+          "reason": "与前文show ... brave, confident and strong一致；showing off作为另一选项有贬义风险。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000025",
+      "sample_id": "leaf:234d1bdcc95a6179a8a1e9c3",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 2,
+        "suggestion_specificity_1_5": 4,
+        "edit_validity_1_5": 1,
+        "faithfulness_1_5": 4
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：\"a large number of experts claim\" should be \"a large number of experts claim\"；原文：A large number of experts claim that",
+          "feedback_quote": "\"a large number of experts claim\" should be \"a large number of experts claim\"",
+          "essay_quote": "A large number of experts claim that",
+          "reason": "没有改动；原短语内没有所说需删逗号。"
+        },
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：sky blue color promotes；原文：sky blue color ponders to decelerate the rate of pulse",
+          "feedback_quote": "sky blue color promotes",
+          "essay_quote": "sky blue color ponders to decelerate the rate of pulse",
+          "reason": "识别ponders误用有据，但替换成promotes/enhances后仍不能接to decelerate，未给完整有效句法。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000026",
+      "sample_id": "leaf:2e89bf0c2fbe79ce7a43f473",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 3,
+        "suggestion_specificity_1_5": 2,
+        "edit_validity_1_5": 3,
+        "faithfulness_1_5": 4
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：it should consistently refer to \"the government\" and \"parents\"；原文：the child may be forced to comply with these policies and change their habits",
+          "feedback_quote": "it should consistently refer to \"the government\" and \"parents\"",
+          "essay_quote": "the child may be forced to comply with these policies and change their habits",
+          "reason": "此处their可作单数中性指代the child；不应要求该代词改指政府或父母。"
+        },
+        {
+          "judgment": "uncertain",
+          "evidence": "反馈：promulgated a directive；原文：the vietnam government recently promulgated a directive",
+          "feedback_quote": "promulgated a directive",
+          "essay_quote": "the vietnam government recently promulgated a directive",
+          "reason": "这个正式表达本身可用，反馈只说重写更流畅，未给可核验的替换。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000027",
+      "sample_id": "leaf:aeaf70b2296a02c3c0ecdad8",
+      "output_valid": false,
+      "ai_scores": {
+        "problem_accuracy_1_5": null,
+        "suggestion_specificity_1_5": null,
+        "edit_validity_1_5": null,
+        "faithfulness_1_5": null
+      },
+      "ai_claim_judgments": [],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000028",
+      "sample_id": "leaf:05a914462cf59645c7b92af3",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 3,
+        "suggestion_specificity_1_5": 4,
+        "edit_validity_1_5": 4,
+        "faithfulness_1_5": 5
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "invalid",
+          "evidence": "反馈：subject-verb agreement；原文：computers can not mimic postures",
+          "feedback_quote": "subject-verb agreement",
+          "essay_quote": "computers can not mimic postures",
+          "reason": "cannot通常写成一词，但can not/cannot不涉及主语数与动词的一致变化。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：these emotions；原文：such emotions are important",
+          "feedback_quote": "these emotions",
+          "essay_quote": "such emotions are important",
+          "reason": "these emotions可回指前文情感，属于可选风格；such emotions原本也成立。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000029",
+      "sample_id": "leaf:07a9f1131b4fed5747f7da0c",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 4,
+        "suggestion_specificity_1_5": 5,
+        "edit_validity_1_5": 5,
+        "faithfulness_1_5": 5
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "valid",
+          "evidence": "反馈：indispensable,；原文：the indispensible quality",
+          "feedback_quote": "indispensable,",
+          "essay_quote": "the indispensible quality",
+          "reason": "拼写应为indispensable。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：can ensure,；原文：can make sure no one fall through the cracks",
+          "feedback_quote": "can ensure,",
+          "essay_quote": "can make sure no one fall through the cracks",
+          "reason": "ensure可作正式文体替换；仍需另改falls，反馈没有声称已经修好周边所有错误。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：obstacles.；原文：when someone meet roadblocks",
+          "feedback_quote": "obstacles.",
+          "essay_quote": "when someone meet roadblocks",
+          "reason": "obstacles可替换roadblocks，比喻原本亦成立。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：by addressing obstacles.；原文：new insights in copying with problems",
+          "feedback_quote": "by addressing obstacles.",
+          "essay_quote": "new insights in copying with problems",
+          "reason": "copying为错词；addressing obstacles可组成合乎上下文的改法，coping with也是可能目标。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "output_id": "output_000030",
+      "sample_id": "leaf:9c43bd45068b22630162395e",
+      "output_valid": true,
+      "ai_scores": {
+        "problem_accuracy_1_5": 5,
+        "suggestion_specificity_1_5": 5,
+        "edit_validity_1_5": 5,
+        "faithfulness_1_5": 5
+      },
+      "ai_claim_judgments": [
+        {
+          "judgment": "valid",
+          "evidence": "反馈：the money could end up not reaching the people in need.；原文：the money could end up not being able to reach the people in need",
+          "feedback_quote": "the money could end up not reaching the people in need.",
+          "essay_quote": "the money could end up not being able to reach the people in need",
+          "reason": "表达更直接、含义基本不变。"
+        },
+        {
+          "judgment": "valid",
+          "evidence": "反馈：practical aid is more effective.；原文：practical helps appear to be more superior",
+          "feedback_quote": "practical aid is more effective.",
+          "essay_quote": "practical helps appear to be more superior",
+          "reason": "aid可表达实用援助；消除不自然复数和more superior冗余，保留比较主张。"
+        }
+      ],
+      "human_audit": {
+        "status": "pending",
+        "scores": null,
+        "comment": "",
+        "rater_id": null,
+        "reviewed_at": null
+      }
+    }
+  ]
+}

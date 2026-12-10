@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1200" height="410" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1200 410" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1200" height="410"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-410)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="40" y="372" style="font-family: SimHei; font-size: 25px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,744) scale(1,-1)">桌面工作台与本地模型调用关系</text>
+			<rect x="30" y="135" width="260" height="185" rx="9" ry="9" style="stroke: rgb(71%,78%,82%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="118.0" y="285" style="font-family: SimHei; font-size: 21px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,570) scale(1,-1)">桌面入口</text>
+			<text x="96.25" y="247" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,494) scale(1,-1)">PyInstaller EXE</text>
+			<text x="75.0" y="218" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,436) scale(1,-1)">pywebview / WebView2</text>
+			<text x="66.5" y="189" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,378) scale(1,-1)">独立窗口与服务生命周期</text>
+			<path d="M 295,227 L 318,227 Z" style="stroke: rgb(12%,36%,51%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="318 227, 307 233, 307 221" style="stroke: rgb(12%,36%,51%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,36%,51%); fill-rule: evenodd;"/>
+			<rect x="325" y="135" width="260" height="185" rx="9" ry="9" style="stroke: rgb(71%,78%,82%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="402.5" y="285" style="font-family: SimHei; font-size: 21px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,570) scale(1,-1)">界面与状态</text>
+			<text x="391.25" y="247" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,494) scale(1,-1)">Gradio 本机界面</text>
+			<text x="370.0" y="218" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,436) scale(1,-1)">输入、任务选择与计时</text>
+			<text x="395.5" y="189" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,378) scale(1,-1)">报告展示与下载</text>
+			<path d="M 590,227 L 613,227 Z" style="stroke: rgb(12%,36%,51%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="613 227, 602 233, 602 221" style="stroke: rgb(12%,36%,51%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,36%,51%); fill-rule: evenodd;"/>
+			<rect x="620" y="135" width="260" height="185" rx="9" ry="9" style="stroke: rgb(71%,78%,82%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="708.0" y="285" style="font-family: SimHei; font-size: 21px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,570) scale(1,-1)">任务管线</text>
+			<text x="677.75" y="247" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,494) scale(1,-1)">词数与 token 预算</text>
+			<text x="665.0" y="218" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,436) scale(1,-1)">评分／反馈／全文纠错</text>
+			<text x="665.0" y="189" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,378) scale(1,-1)">校验、原始输出与失败</text>
+			<path d="M 885,227 L 908,227 Z" style="stroke: rgb(12%,36%,51%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="908 227, 897 233, 897 221" style="stroke: rgb(12%,36%,51%); stroke-linecap: butt; stroke-width: 1; fill: rgb(12%,36%,51%); fill-rule: evenodd;"/>
+			<rect x="915" y="135" width="260" height="185" rx="9" ry="9" style="stroke: rgb(71%,78%,82%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(93%,96%,96%); fill-rule: evenodd;"/>
+			<text x="982.0" y="285" style="font-family: SimHei; font-size: 21px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,570) scale(1,-1)">独立推理进程</text>
+			<text x="981.25" y="247" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,494) scale(1,-1)">GPU Python 环境</text>
+			<text x="947.25" y="218" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,436) scale(1,-1)">Qwen3-1.7B ＋ B Adapter</text>
+			<text x="947.25" y="189" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,378) scale(1,-1)">本地权重、关闭 thinking</text>
+			<text x="40" y="83" style="font-family: SimHei; font-size: 18px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,166) scale(1,-1)">请求由左向右传递；任务结果返回界面，原始回答、错误、耗时及模型指纹写入报告。</text>
+			<text x="40" y="45" style="font-family: SimHei; font-size: 17px;fill: rgb(8%,18%,24%); stroke:none;" transform="translate(0,90) scale(1,-1)">本机服务绑定 127.0.0.1；桌面 UI 与 CUDA 依赖隔离。</text>
+		</g>
+	</g>
+</svg>

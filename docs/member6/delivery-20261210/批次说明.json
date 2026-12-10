@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "1556155959bc97996cbf6036b619a305da7e6089b481b1758f783947e9010eb9",
+  "source_sha256": "0ec0684643eba5a8352bf96367f2d33acfc8d91e8a35b7dfea20f6694b8d7fd5",
+  "count": 30,
+  "valid": 27,
+  "protocol": "AI评价+6号人工抽查；仅阅读本批匿名材料，不读取模型映射和旧分数；正式输出仍待人工抽查，AI不冒充真人独立评审。",
+  "model": "Codex当前会话；确切模型版本未向会话暴露",
+  "prompt_version": "member6-leaf30-redo-v1-20261210",
+  "rubric": "0.2",
+  "claim_rule": "逐条核验明确语言修改或可执行建议；一般性赞扬作为四维证据，不进入逐项分母；一条诊断连同改法及解释算一项；同一位置多个候选合为一项；格式失败不拆内容判断；比例仅限这76条建议。",
+  "evaluated_at": "2026-12-10T09:36:45+08:00",
+  "human_audit_status": "pending_all",
+  "ratings_sha256": "040909c5f9e22222c45e5afc290a0d59ea9826079e4fe121cda7f706753b4c62"
+}

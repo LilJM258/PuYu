@@ -6,9 +6,15 @@
 
 **已决定统一使用官方 `Qwen/Qwen3-1.7B`。** A 是未经本项目微调的官方原版，B 和 C 从同一原版分别训练。本轮采用 A/B/C 三组，取消 D（筛选后教师数据对照）；旧 Qwen2.5-0.5B 仅作历史版本。先读 [模型迁移与入口状态](docs/model-migration.md)、[最新评测摘要](docs/member5/evaluation-status.md) 和 [Windows 交接](handoff.md)。格式跑通与评分质量改善分别验收。
 
+## 2026-12-10：最新桌面与评价交付
+
+工作台改为单列，输出来源为真实模型A/B/C；六维评分可展开固定标准；真实作文三色标注的红色仅限拼写和明确语法错误。本次30份匿名反馈已完成AI初评（27有效、3失败空分），并合入6号5份人工抽查（4份确认、1份补充意见不改分）。见[最新交付、证据与抽查入口](docs/member6/delivery-20261210/README.md)。此前批次及正式评测口径独立保留。
+
 ## 反馈格式已统一为 LEAF
 
-当前工程交付：已接入本地 Qwen3 模型 B，并提供“英语作文批改工作台”桌面窗口、任务耗时、报告导出与人工复核。详见 [6号系统交付](docs/member6-week34.md)、[A/B/C复现入口](docs/member5/abc-evaluation.md) 和 [人工评价操作](docs/human-evaluation.md)。2026-11-27按团队交付要求，将[B/C独立适配器目录](models/README.md)和[C实际训练数据](training_data_v1/README-C.md)通过Git LFS纳入仓库；官方基础模型仍从原来源获取。EXE、真实预测及真人材料保留为内部交付，真人分数尚未填写。
+2026-12-01更新：已完成固定160题补测中30篇反馈的匿名AI裁判评价（90份中84有效、6失败空分，本批尚无真人抽查），并接入保留16位权重的模型C桌面工作台。详见[本轮交付与报告](docs/member6-followup-20261201.md)、[长文及速度实测](docs/member6-performance.md)。原始A/B/C正式评测协议与结果保持不变。
+
+当前工程交付：桌面已支持本地 Qwen3 模型A/B/C，默认使用本机配置的C，并提供“英语作文批改工作台”桌面窗口、任务耗时、报告导出与人工复核。详见 [6号系统交付](docs/member6-week34.md)、[A/B/C复现入口](docs/member5/abc-evaluation.md) 和 [评价执行说明](docs/human-evaluation.md)。2026-11-27按团队交付要求，将[B/C独立适配器目录](models/README.md)和[C实际训练数据](training_data_v1/README-C.md)通过Git LFS纳入仓库；官方基础模型仍从原来源获取。2026-11-30评价方案定稿为AI评价＋6号5份人工抽查，无第二位评价者；报告、配图及局限见[6号第五周材料](docs/member6-week5.md)。EXE、完整预测和逐条复核材料按内部交付归档。
 
 **1、2、3、4、5、6 号请先读 [反馈格式与成员交接说明](docs/feedback-format-handoff.md)。** 教师反馈统一输出 `{"feedback":"一段英文反馈"}`，与 LEAF 使用相同任务指令；不要求拆分原文位置、改法或解释字段。3 号直接按新格式生成，6 号按新接口展示整段反馈。
 
@@ -58,7 +64,7 @@ essay-review/
 
 新合成数据统一模仿 LEAF：`{"feedback":"一段英文反馈"}`，任务指令与 LEAF 一致。新配置为 `configs/deepseek_leaf.json` / `configs/teacher.leaf.example.json`，见 [合成模块说明](synthesis/README.md)。C 使用基础格式合格的教师反馈。本轮反馈内容质量由 6 号组织匿名 AI 裁判评测。旧细粒度批次保留为历史版本，不直接混入新训练。
 
-训练与评测见 [5 号实验方案](docs/member5/experiment-plan.md) 和 [混合方案](docs/member5/data-mixing-plan.md)。当前 Web 和桌面已支持本地模型 B 及共享模拟接口。项目网页的演示模型仍按此前安排暂定 C，由 6 号负责接入，1 号协调和验收。
+训练与评测见 [5 号实验方案](docs/member5/experiment-plan.md) 和 [混合方案](docs/member5/data-mixing-plan.md)。当前桌面工作台提供真实模型A/B/C选择，默认使用已配置的模型C，由6号维护界面，1号协调和验收。共享模拟接口仅保留为程序兼容和测试入口。
 
 ## 三任务评测（2026-11-09 开发，2026-11-20 交付功能分支）
 

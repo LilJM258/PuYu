@@ -1,0 +1,9 @@
+{
+  "exe_sha256": "B97496251DCC7948710B551C198FEED77C2325A03B02BD5FA28FF5B307A6A433",
+  "desktop_passed": true,
+  "tests_total": 197,
+  "annotation_prompt_version": "semantic-spans-v2-grammar-spelling-only",
+  "worker_exists": true,
+  "passed": 189,
+  "skipped": 8
+}
