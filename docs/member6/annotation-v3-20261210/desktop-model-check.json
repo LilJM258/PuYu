@@ -1,0 +1,45 @@
+{
+  "self_test_passed": true,
+  "service_stopped": true,
+  "localized_red_quotes": [
+    "prefers"
+  ],
+  "correction_reused_for_annotations": true,
+  "offline_dictionary_available": true,
+  "rubric_expands": true,
+  "vertical_scores": true,
+  "real_annotations_rendered": 2,
+  "annotation_generation_seconds": 32.06767099999706,
+  "model_valid_tasks": [
+    "scoring",
+    "feedback",
+    "correction"
+  ],
+  "packaged_model_errors": {},
+  "model_identity": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "model_group": "C",
+    "weight_precision": "BF16",
+    "native_version": "b12774",
+    "adapter_sha256": "7e1c4feb395f060808cfe73399cafd9e1e3054dd82000cd48c50d8cbe7fe27f6",
+    "native_model_sha256": "601f215b3a4c637be90f5a64720acee277c02ac3419f060398bcf65b4bf74cb2"
+  },
+  "timing": {
+    "kind": "model_generation",
+    "generation_seconds": {
+      "scoring": 8.036805899988394,
+      "feedback": 11.478666300012264,
+      "correction": 4.248644700011937
+    },
+    "validation_seconds": {
+      "scoring": 0.0003597000031732023,
+      "feedback": 9.180000051856041e-05,
+      "correction": 5.810000584460795e-05
+    },
+    "shared_call_seconds": null,
+    "model_load_seconds": 16.458650100015802,
+    "total_seconds": 75.84805669999332
+  },
+  "annotation_correction_source": "shared_valid_correction",
+  "annotation_proofread_calls": 0
+}

@@ -217,6 +217,17 @@ class DesktopApp:
         annotation = report.get('annotation_report', {})
         if annotation.get('status') != 'success' or not annotation.get('annotations'):
             raise RuntimeError('真实作文三色标注未产生可定位结果')
+        if annotation.get('prompt_version') == 'semantic-spans-v3-conservative-localization':
+            red = [m for m in annotation['annotations'] if m['category'] == 'error']
+            if not red or any(len(m['quote'].split()) > 3 for m in red):
+                raise RuntimeError('红色未定位到局部词语')
+            if not annotation.get('spelling_dictionary_available'):
+                raise RuntimeError('打包版本缺少拼写词表')
+            if annotation.get('correction_source') != 'shared_valid_correction' or annotation.get('proofread_calls') != 0:
+                raise RuntimeError('未复用本次有效纠正全文')
+            self.record('localized_red_quotes', [m['quote'] for m in red])
+            self.record('correction_reused_for_annotations', True)
+            self.record('offline_dictionary_available', True)
         self.wait_for_dom("document.querySelectorAll('#original-annotations mark.semantic-mark').length > 0")
         self.record('real_annotations_rendered', self.window.evaluate_js(
             "document.querySelectorAll('#original-annotations mark.semantic-mark').length"))

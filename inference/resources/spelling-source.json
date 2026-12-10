@@ -1,0 +1,8 @@
+{
+  "source": "https://github.com/barrust/pyspellchecker",
+  "commit": "71d665df0058be80a062a4105413ac55821cee64",
+  "path": "spellchecker/resources/en.json.gz",
+  "license": "MIT",
+  "sha256": "2474a48af86fd81dccea9edd0bba6cd36dd2ecedc0ae217cefcb233bba28613c",
+  "entries": 160572
+}

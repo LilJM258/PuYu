@@ -38,7 +38,7 @@ COLOR_LEGEND = '''<aside class="color-legend" aria-label="颜色说明">
   <span><i class="legend-swatch annotation-improvement"></i>黄色：可选改进</span>
   <span><i class="legend-swatch annotation-strength"></i>绿色：表达亮点</span>
   <span><i class="legend-swatch revision-changed"></i>蓝色：纠正后有改动的句子</span></div>
-  <p>内容偏题、论据不足、逻辑、结构或表达风格问题不标红，可作为黄色建议。真实作文三色由本地模型判断，仍需复核。蓝色仅表示文本变化，未标色不代表没有问题。</p>
+  <p>红色只标通过保守核验的出错词语，不是全篇检错。内容、逻辑和可选润色不标红；黄绿只选少量短语，其他建议列在下方。蓝色仅表示文本变化。未标色不代表没有问题。</p>
 </aside>'''
 
 
@@ -63,14 +63,21 @@ def annotated_original(essay: str, annotations: list[dict] | None = None, model_
         note = (f"本地模型标注 · 完成 {model_report['completed_chunks']}/{model_report['total_chunks']} 段 · "
                 f"额外耗时 {model_report['generation_seconds']:.2f} 秒。引用已核对，判断请复核；鼠标移到色块可查看原因。")
         if not annotations:
-            note += ' 本次没有可显示的可靠标注。'
+            note += ' ' + model_report.get('empty_reason', '本次没有可显示的可靠标注，不强行凑颜色。')
         if model_report.get('errors'):
             note += ' 部分段落失败或未完成，未标色部分不代表没有问题。'
         if model_report.get('rejected'):
-            note += f" 已跳过 {len(model_report['rejected'])} 条定位无效或重叠的引用。"
+            note += f" 有 {len(model_report['rejected'])} 条候选未通过定位或保守核验，未用于上色。"
+        if model_report.get('spelling_dictionary_available') is False:
+            note += ' 拼写词表未加载，拼写红标暂不可用；语法核验仍会执行。'
         details = '<ul class="annotation-details">' + ''.join(
             '<li><strong>' + escape(ANNOTATION_LABELS[a['category']]) + '</strong> · ' +
             escape(essay[a['start']:a['end']]) + '：' + escape(a['note']) + '</li>' for a in annotations) + '</ul>'
+        notes = model_report.get('notes', [])
+        if notes:
+            details += '<details class="annotation-other-notes"><summary>其他建议（未在原文上色，' + str(len(notes)) + '条）</summary><ul>' + ''.join(
+                '<li>' + escape(item['quote']) + '：' + escape(item['note']) + '（' + escape(item['display_reason']) + '）</li>'
+                for item in notes[:10]) + '</ul><p>仅显示前10条，完整记录可导出。</p></details>'
     return f'<article class="annotated-panel"><p class="annotation-note">{escape(note)}</p><div class="annotated-body">' + "".join(chunks) + '</div>' + details + '</article>'
 
 

@@ -13,7 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def collect_backend_sources(app):
     for name in ('app_paths.py', 'inference/__init__.py', 'inference/context.py',
                  'inference/schema.py', 'inference/model_pipeline.py', 'inference/worker_daemon.py',
-                 'inference/llama_backend.py', 'inference/annotations.py', 'scripts/model_worker.py'):
+                 'inference/llama_backend.py', 'inference/annotations.py', 'inference/annotation_rules.py',
+                 'inference/resources/en-spelling.json.gz', 'inference/resources/pyspellchecker-LICENSE.txt',
+                 'inference/resources/spelling-source.json', 'scripts/model_worker.py'):
         destination = app / 'backend' / name
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / name, destination)
@@ -67,8 +69,9 @@ def main():
     (app / "使用说明.txt").write_text(
         "英语作文批改工作台桌面版\n\n双击 PuYu.exe 打开独立窗口。首次启动请等待工作台加载。\n"
         "整个 PuYu 文件夹需要一起保留或发送给其他同学。\n"
-        "选择团队模拟接口可验证流程，选择展示样例可查看颜色标注。\n"
-        "本地批改使用 Qwen3-1.7B。模型 B 需配置基础权重、Adapter 和独立推理环境。\n"
+        "选择模型A/B/C后输入作文；六维分数可展开标准说明。\n"
+        "红色仅显示通过保守核验的局部拼写或语法错误，不代表全面检错。\n"
+        "本地批改使用 Qwen3-1.7B。模型B/C需配置基础权重、Adapter和独立推理环境。\n"
         "首次使用本地模型需要加载权重。失败回答、原始输出与耗时均可在报告中查看。\n"
         "报告、运行日志和窗口配置保存在 %LOCALAPPDATA%\\PuYu。\n"
         "下载报告时会打开另存为窗口，可选择保存位置。\n"

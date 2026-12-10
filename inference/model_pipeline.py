@@ -376,7 +376,8 @@ def generate_review(essay_text, tasks=None, include_annotations=False, model_gro
             try:
                 tokenizer = _tokenizer(_config_key(config))
                 model, _ = _model(_config_key(config))
-                report['annotation_report'] = generate_annotations(essay_text, tokenizer, model, config, deadline)
+                report['annotation_report'] = generate_annotations(essay_text, tokenizer, model, config, deadline,
+                    corrected_text=accepted.get('correction', {}).get('corrected_text'))
             except Exception as exc:
                 report['annotation_report'] = dict(status='error', annotations=[], errors=[dict(error=str(exc))],
                     completed_chunks=0, total_chunks=0, generation_seconds=0)

@@ -8,3 +8,4 @@
 # Frozen evaluation fingerprints must survive checkout without newline conversion.
 /docs/member6/delivery-20261210/*.json -text
 /docs/member6/delivery-20261210/*.jsonl -text
+/docs/member6/annotation-v3-20261210/*.json -text
