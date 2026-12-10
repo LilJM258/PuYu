@@ -1,0 +1,130 @@
+{
+  "model_group": "C",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "precision": "BF16",
+  "cases": [
+    {
+      "case": "bright_phrase",
+      "word_count": 31,
+      "status": "success",
+      "red_quotes": [],
+      "red_words_max": 0,
+      "highlight_counts": {
+        "error": 0,
+        "improvement": 0,
+        "strength": 0
+      },
+      "notes_count": 0,
+      "generation_seconds": 44.8634321000136,
+      "proofread_calls": 1,
+      "style_calls": 1
+    },
+    {
+      "case": "ui_short",
+      "word_count": 18,
+      "status": "success",
+      "red_quotes": [
+        "prefers"
+      ],
+      "red_words_max": 1,
+      "highlight_counts": {
+        "error": 1,
+        "improvement": 1,
+        "strength": 0
+      },
+      "notes_count": 1,
+      "generation_seconds": 62.392872800002806,
+      "proofread_calls": 1,
+      "style_calls": 1
+    },
+    {
+      "case": "mixed",
+      "word_count": 30,
+      "status": "success",
+      "red_quotes": [
+        "have",
+        "importent"
+      ],
+      "red_words_max": 1,
+      "highlight_counts": {
+        "error": 2,
+        "improvement": 1,
+        "strength": 0
+      },
+      "notes_count": 1,
+      "generation_seconds": 69.33099499999662,
+      "proofread_calls": 1,
+      "style_calls": 1
+    },
+    {
+      "case": "optional_only",
+      "word_count": 33,
+      "status": "success",
+      "red_quotes": [],
+      "red_words_max": 0,
+      "highlight_counts": {
+        "error": 0,
+        "improvement": 0,
+        "strength": 0
+      },
+      "notes_count": 0,
+      "generation_seconds": 25.2145620000083,
+      "proofread_calls": 1,
+      "style_calls": 1
+    },
+    {
+      "case": "off_topic_but_correct",
+      "word_count": 21,
+      "status": "success",
+      "red_quotes": [],
+      "red_words_max": 0,
+      "highlight_counts": {
+        "error": 0,
+        "improvement": 1,
+        "strength": 0
+      },
+      "notes_count": 0,
+      "generation_seconds": 36.02903020000667,
+      "proofread_calls": 1,
+      "style_calls": 1
+    },
+    {
+      "case": "repeated_word",
+      "word_count": 17,
+      "status": "success",
+      "red_quotes": [
+        "have",
+        "likes"
+      ],
+      "red_words_max": 1,
+      "highlight_counts": {
+        "error": 2,
+        "improvement": 0,
+        "strength": 1
+      },
+      "notes_count": 0,
+      "generation_seconds": 47.301364999992074,
+      "proofread_calls": 1,
+      "style_calls": 1
+    },
+    {
+      "case": "repository_500",
+      "word_count": 501,
+      "status": "success",
+      "red_quotes": [],
+      "red_words_max": 0,
+      "highlight_counts": {
+        "error": 0,
+        "improvement": 1,
+        "strength": 0
+      },
+      "notes_count": 4,
+      "generation_seconds": 183.75895590000437,
+      "proofread_calls": 3,
+      "style_calls": 3
+    }
+  ],
+  "all_passed": true,
+  "final_local_rules_replayed_on_saved_corrections": true,
+  "limits": "功能用例与原始回答验证，不是有完整参考标注的准确率/召回率评测；允许无可靠颜色重点。计时是当次实测，非固定性能承诺。"
+}

@@ -1,0 +1,1179 @@
+{
+  "bright_phrase": {
+    "essay": "Books open the door to knowledge for young readers. Rather than replacing teachers, online courses should extend their reach. Teachers and students can strike a balance between flexibility and face-to-face discussion.",
+    "before": null,
+    "after": {
+      "source": "local_model",
+      "prompt_version": "semantic-spans-v3-conservative-localization",
+      "annotations": [],
+      "notes": [],
+      "chunks": [
+        {
+          "index": 0,
+          "start": 0,
+          "end": 217,
+          "attempts": [
+            {
+              "stage": "proofread",
+              "raw_output": "{\"corrected_text\": \"Books open the door to knowledge for young readers. Rather than replacing teachers, online courses should extend their reach. Teachers and students can strike a balance between flexibility and face-to-face discussion.\"}",
+              "metrics": {
+                "generation_seconds": 12.18196300001,
+                "input_tokens": 75,
+                "output_tokens": 45,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 0,
+                  "prompt_n": 75,
+                  "prompt_ms": 485.234,
+                  "prompt_per_token_ms": 6.469786666666667,
+                  "prompt_per_second": 154.56460182097712,
+                  "predicted_n": 45,
+                  "predicted_ms": 11601.547,
+                  "predicted_per_token_ms": 263.67152272727276,
+                  "predicted_per_second": 3.792597659605223
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            },
+            {
+              "stage": "style",
+              "raw_output": "{\"annotations\": [{\"quote\": \"books open the door to knowledge for young readers\", \"kind\": \"strength\", \"reason\": \"this metaphor effectively conveys the idea of access to knowledge and is particularly meaningful for young readers\", \"suggestion\": \"\"}, {\"quote\": \"rather than replacing teachers, online courses should extend their reach\", \"kind\": \"improvement\", \"reason\": \"the phrase 'rather than replacing teachers' is somewhat vague and could be more clearly phrased as 'rather than competing with teachers'\", \"suggestion\": \"rather than competing with teachers, online courses should expand their reach\"}]}",
+              "metrics": {
+                "generation_seconds": 32.25930430000881,
+                "input_tokens": 291,
+                "output_tokens": 127,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 3,
+                  "prompt_n": 288,
+                  "prompt_ms": 756.746,
+                  "prompt_per_token_ms": 2.6275902777777778,
+                  "prompt_per_second": 380.576838199343,
+                  "predicted_n": 127,
+                  "predicted_ms": 31366.272,
+                  "predicted_per_token_ms": 248.93866666666668,
+                  "predicted_per_second": 4.017053732110721
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "rejected": [
+        {
+          "chunk": 0,
+          "stage": "style",
+          "item": {
+            "quote": "books open the door to knowledge for young readers",
+            "kind": "strength",
+            "reason": "this metaphor effectively conveys the idea of access to knowledge and is particularly meaningful for young readers",
+            "suggestion": ""
+          },
+          "reason": "引用不存在或重复，无法唯一定位"
+        },
+        {
+          "chunk": 0,
+          "stage": "style",
+          "item": {
+            "quote": "rather than replacing teachers, online courses should extend their reach",
+            "kind": "improvement",
+            "reason": "the phrase 'rather than replacing teachers' is somewhat vague and could be more clearly phrased as 'rather than competing with teachers'",
+            "suggestion": "rather than competing with teachers, online courses should expand their reach"
+          },
+          "reason": "引用不存在或重复，无法唯一定位"
+        }
+      ],
+      "completed_chunks": 1,
+      "reviewed_characters": 217,
+      "correction_source": "annotation_proofread",
+      "proofread_calls": 1,
+      "style_calls": 1,
+      "spelling_dictionary_available": true,
+      "total_chunks": 1,
+      "colored_characters": 0,
+      "status": "success",
+      "empty_reason": "本次没有通过保守核验且适合定位上色的重点；不会为凑颜色强行标注。",
+      "generation_seconds": 44.8634321000136
+    }
+  },
+  "ui_short": {
+    "essay": "Many students prefers online learning because it saves travel time. Schools should combine online lessons with classroom meetings.",
+    "before": null,
+    "after": {
+      "source": "local_model",
+      "prompt_version": "semantic-spans-v3-conservative-localization",
+      "annotations": [
+        {
+          "start": 14,
+          "end": 21,
+          "quote": "prefers",
+          "category": "error",
+          "error_type": "grammar",
+          "reason": "复数或you/we/they作主语时，此处不使用第三人称单数词尾",
+          "suggestion": "prefer",
+          "note": "复数或you/we/they作主语时，此处不使用第三人称单数词尾；建议：prefer",
+          "verification": "local_grammar_rule"
+        },
+        {
+          "start": 38,
+          "end": 45,
+          "quote": "because",
+          "category": "improvement",
+          "error_type": "none",
+          "reason": "The phrase 'because it saves travel time' is grammatically correct but could be more concise or impactful. It could be rephrased as 'as it saves travel time' for clarity.",
+          "suggestion": "as",
+          "note": "The phrase 'because it saves travel time' is grammatically correct but could be more concise or impactful. It could be rephrased as 'as it saves travel time' for clarity.；建议：as",
+          "source_quote": "because it saves travel time"
+        }
+      ],
+      "notes": [
+        {
+          "start": 68,
+          "end": 129,
+          "quote": "Schools should combine online lessons with classroom meetings",
+          "category": "improvement",
+          "error_type": "none",
+          "reason": "The phrase 'Schools should combine online lessons with classroom meetings' is a clear and logical statement, but it could be more concise or impactful. It could be rephrased as 'Schools should integrate online learning with in-person classes' for clarity.",
+          "suggestion": "Schools should integrate online learning with in-person classes",
+          "note": "The phrase 'Schools should combine online lessons with classroom meetings' is a clear and logical statement, but it could be more concise or impactful. It could be rephrased as 'Schools should integrate online learning with in-person classes' for clarity.；建议：Schools should integrate online learning with in-person classes",
+          "source_quote": "Schools should combine online lessons with classroom meetings",
+          "display_reason": "短语长度或可选标注密度超过上限，仅列出建议"
+        }
+      ],
+      "chunks": [
+        {
+          "index": 0,
+          "start": 0,
+          "end": 130,
+          "attempts": [
+            {
+              "stage": "proofread",
+              "raw_output": "{\"corrected_text\": \"Many students prefer online learning because it saves travel time. Schools should combine online lessons with classroom meetings.\"}",
+              "metrics": {
+                "generation_seconds": 6.98023529999773,
+                "input_tokens": 58,
+                "output_tokens": 28,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 3,
+                  "prompt_n": 55,
+                  "prompt_ms": 346.301,
+                  "prompt_per_token_ms": 6.296381818181818,
+                  "prompt_per_second": 158.82137215890222,
+                  "predicted_n": 28,
+                  "predicted_ms": 6597.592,
+                  "predicted_per_token_ms": 244.35525925925924,
+                  "predicted_per_second": 4.092402197650294
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            },
+            {
+              "stage": "style",
+              "raw_output": "{\"annotations\": [{\"quote\": \"Many students prefers online learning\", \"kind\": \"strength\", \"reason\": \"This phrase is effective as it clearly states the preference of many students for online learning, making it easy to understand and relatable.\", \"suggestion\": \"\"}, {\"quote\": \"because it saves travel time\", \"kind\": \"improvement\", \"reason\": \"The phrase 'because it saves travel time' is grammatically correct but could be more concise or impactful. It could be rephrased as 'as it saves travel time' for clarity.\", \"suggestion\": \"as it saves travel time\"}, {\"quote\": \"Schools should combine online lessons with classroom meetings\", \"kind\": \"improvement\", \"reason\": \"The phrase 'Schools should combine online lessons with classroom meetings' is a clear and logical statement, but it could be more concise or impactful. It could be rephrased as 'Schools should integrate online learning with in-person classes' for clarity.\", \"suggestion\": \"Schools should integrate online learning with in-person classes\"}]}",
+              "metrics": {
+                "generation_seconds": 55.39732749998802,
+                "input_tokens": 274,
+                "output_tokens": 223,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 245,
+                  "prompt_n": 29,
+                  "prompt_ms": 269.757,
+                  "prompt_per_token_ms": 9.30196551724138,
+                  "prompt_per_second": 107.50416115244461,
+                  "predicted_n": 223,
+                  "predicted_ms": 55104.946,
+                  "predicted_per_token_ms": 248.2204774774775,
+                  "predicted_per_second": 4.028676482143727
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "rejected": [
+        {
+          "chunk": 0,
+          "stage": "style",
+          "item": {
+            "quote": "Many students prefers online learning",
+            "kind": "strength",
+            "reason": "This phrase is effective as it clearly states the preference of many students for online learning, making it easy to understand and relatable.",
+            "suggestion": ""
+          },
+          "reason": "没有足够明确的连接或修辞短语依据，不为普通句子凑亮点"
+        }
+      ],
+      "completed_chunks": 1,
+      "reviewed_characters": 130,
+      "correction_source": "annotation_proofread",
+      "proofread_calls": 1,
+      "style_calls": 1,
+      "spelling_dictionary_available": true,
+      "total_chunks": 1,
+      "colored_characters": 14,
+      "status": "success",
+      "generation_seconds": 62.392872800002806
+    }
+  },
+  "mixed": {
+    "essay": "Online learning can make education more accessible. Every teacher have useful experience. Education is importent for teenagers. My cousin owns three orange bicycles. Schools should combine online and classroom lessons.",
+    "before": null,
+    "after": {
+      "source": "local_model",
+      "prompt_version": "semantic-spans-v3-conservative-localization",
+      "annotations": [
+        {
+          "start": 66,
+          "end": 70,
+          "quote": "have",
+          "category": "error",
+          "error_type": "grammar",
+          "reason": "主语与动词的单复数形式不一致",
+          "suggestion": "has",
+          "note": "主语与动词的单复数形式不一致；建议：has",
+          "verification": "local_grammar_rule"
+        },
+        {
+          "start": 103,
+          "end": 112,
+          "quote": "importent",
+          "category": "error",
+          "error_type": "spelling",
+          "reason": "该词未见于离线常用词表，近似的正确拼写可核验",
+          "suggestion": "important",
+          "note": "该词未见于离线常用词表，近似的正确拼写可核验；建议：important",
+          "verification": "local_spelling_dictionary"
+        },
+        {
+          "start": 138,
+          "end": 142,
+          "quote": "owns",
+          "category": "improvement",
+          "error_type": "none",
+          "reason": "The phrase 'owns' is incorrect; it should be 'has'. This grammatical error makes the sentence less clear and less effective.",
+          "suggestion": "has",
+          "note": "The phrase 'owns' is incorrect; it should be 'has'. This grammatical error makes the sentence less clear and less effective.；建议：has",
+          "source_quote": "My cousin owns three orange bicycles."
+        }
+      ],
+      "notes": [
+        {
+          "start": 66,
+          "end": 70,
+          "quote": "have",
+          "category": "improvement",
+          "error_type": "none",
+          "reason": "The phrase 'have' is incorrect; it should be 'has'. This grammatical error makes the sentence less clear and less effective.",
+          "suggestion": "has",
+          "note": "The phrase 'have' is incorrect; it should be 'has'. This grammatical error makes the sentence less clear and less effective.；建议：has",
+          "source_quote": "Every teacher have useful experience.",
+          "display_reason": "与已显示的错误位置重叠，建议仅列出"
+        }
+      ],
+      "chunks": [
+        {
+          "index": 0,
+          "start": 0,
+          "end": 218,
+          "attempts": [
+            {
+              "stage": "proofread",
+              "raw_output": "{\"corrected_text\": \"Online learning can make education more accessible. Every teacher has useful experience. Education is important for teenagers. My cousin owns three orange bicycles. Schools should combine online and classroom lessons.\"}",
+              "metrics": {
+                "generation_seconds": 10.707777100004023,
+                "input_tokens": 74,
+                "output_tokens": 43,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 29,
+                  "prompt_n": 45,
+                  "prompt_ms": 344.6,
+                  "prompt_per_token_ms": 7.6577777777777785,
+                  "prompt_per_second": 130.586186883343,
+                  "predicted_n": 43,
+                  "predicted_ms": 10283.887,
+                  "predicted_per_token_ms": 244.8544523809524,
+                  "predicted_per_second": 4.084058877737571
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            },
+            {
+              "stage": "style",
+              "raw_output": "{\"annotations\": [{\"quote\": \"Online learning can make education more accessible.\", \"kind\": \"strength\", \"reason\": \"This phrase effectively highlights the benefits of online learning in making education more accessible, which is a clear and logical point for an essay on education.\", \"suggestion\": \"\"}, {\"quote\": \"Every teacher have useful experience.\", \"kind\": \"improvement\", \"reason\": \"The phrase 'have' is incorrect; it should be 'has'. This grammatical error makes the sentence less clear and less effective.\", \"suggestion\": \"Every teacher has useful experience.\"}, {\"quote\": \"Education is importent for teenagers.\", \"kind\": \"strength\", \"reason\": \"This phrase effectively emphasizes the importance of education for teenagers, which is a strong and logical point in an essay on education.\", \"suggestion\": \"\"}, {\"quote\": \"My cousin owns three orange bicycles.\", \"kind\": \"improvement\", \"reason\": \"The phrase 'owns' is incorrect; it should be 'has'. This grammatical error makes the sentence less clear and less effective.\", \"suggestion\": \"My cousin has three orange bicycles.\"}]}",
+              "metrics": {
+                "generation_seconds": 58.612460900010774,
+                "input_tokens": 290,
+                "output_tokens": 236,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 245,
+                  "prompt_n": 45,
+                  "prompt_ms": 337.755,
+                  "prompt_per_token_ms": 7.5056666666666665,
+                  "prompt_per_second": 133.23266865035308,
+                  "predicted_n": 236,
+                  "predicted_ms": 58250.963,
+                  "predicted_per_token_ms": 247.87643829787237,
+                  "predicted_per_second": 4.03426806866695
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "rejected": [
+        {
+          "chunk": 0,
+          "stage": "style",
+          "item": {
+            "quote": "Online learning can make education more accessible.",
+            "kind": "strength",
+            "reason": "This phrase effectively highlights the benefits of online learning in making education more accessible, which is a clear and logical point for an essay on education.",
+            "suggestion": ""
+          },
+          "reason": "没有足够明确的连接或修辞短语依据，不为普通句子凑亮点"
+        },
+        {
+          "chunk": 0,
+          "stage": "style",
+          "item": {
+            "quote": "Education is importent for teenagers.",
+            "kind": "strength",
+            "reason": "This phrase effectively emphasizes the importance of education for teenagers, which is a strong and logical point in an essay on education.",
+            "suggestion": ""
+          },
+          "reason": "没有足够明确的连接或修辞短语依据，不为普通句子凑亮点"
+        }
+      ],
+      "completed_chunks": 1,
+      "reviewed_characters": 218,
+      "correction_source": "annotation_proofread",
+      "proofread_calls": 1,
+      "style_calls": 1,
+      "spelling_dictionary_available": true,
+      "total_chunks": 1,
+      "colored_characters": 17,
+      "status": "success",
+      "generation_seconds": 69.33099499999662
+    }
+  },
+  "optional_only": {
+    "essay": "Many students prefer online learning because it is convenient. In my opinion, schools should offer both online and classroom lessons. It is proved useful in several situations. Students may practise teamwork in class.",
+    "before": null,
+    "after": {
+      "source": "local_model",
+      "prompt_version": "semantic-spans-v3-conservative-localization",
+      "annotations": [],
+      "notes": [],
+      "chunks": [
+        {
+          "index": 0,
+          "start": 0,
+          "end": 217,
+          "attempts": [
+            {
+              "stage": "proofread",
+              "raw_output": "{\"corrected_text\": \"Many students prefer online learning because it is convenient. In my opinion, schools should offer both online and classroom lessons. It has been proven to be useful in several situations. Students can practice teamwork in class.\"}",
+              "metrics": {
+                "generation_seconds": 12.20889039998292,
+                "input_tokens": 76,
+                "output_tokens": 49,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 29,
+                  "prompt_n": 47,
+                  "prompt_ms": 347.541,
+                  "prompt_per_token_ms": 7.394489361702128,
+                  "prompt_per_second": 135.2358426775546,
+                  "predicted_n": 49,
+                  "predicted_ms": 11817.878,
+                  "predicted_per_token_ms": 246.20579166666667,
+                  "predicted_per_second": 4.061642877003807
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            },
+            {
+              "stage": "style",
+              "raw_output": "{\"annotations\": [{\"quote\": \"It is proved useful in several situations.\", \"kind\": \"strength\", \"reason\": \"This phrase effectively highlights the practical benefits of online learning, making it a strong and clear statement.\", \"suggestion\": \"\"}]}",
+              "metrics": {
+                "generation_seconds": 12.993810200016014,
+                "input_tokens": 292,
+                "output_tokens": 52,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 245,
+                  "prompt_n": 47,
+                  "prompt_ms": 340.53,
+                  "prompt_per_token_ms": 7.2453191489361695,
+                  "prompt_per_second": 138.02014506798227,
+                  "predicted_n": 52,
+                  "predicted_ms": 12616.703,
+                  "predicted_per_token_ms": 247.3863333333333,
+                  "predicted_per_second": 4.042260485960556
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "rejected": [
+        {
+          "chunk": 0,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "is proved",
+          "suggestion": "has been proven to be"
+        },
+        {
+          "chunk": 0,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "may practise",
+          "suggestion": "can practice"
+        },
+        {
+          "chunk": 0,
+          "stage": "style",
+          "item": {
+            "quote": "It is proved useful in several situations.",
+            "kind": "strength",
+            "reason": "This phrase effectively highlights the practical benefits of online learning, making it a strong and clear statement.",
+            "suggestion": ""
+          },
+          "reason": "没有足够明确的连接或修辞短语依据，不为普通句子凑亮点"
+        }
+      ],
+      "completed_chunks": 1,
+      "reviewed_characters": 217,
+      "correction_source": "annotation_proofread",
+      "proofread_calls": 1,
+      "style_calls": 1,
+      "spelling_dictionary_available": true,
+      "total_chunks": 1,
+      "colored_characters": 0,
+      "status": "success",
+      "empty_reason": "本次没有通过保守核验且适合定位上色的重点；不会为凑颜色强行标注。",
+      "generation_seconds": 25.2145620000083
+    }
+  },
+  "off_topic_but_correct": {
+    "essay": "Online lessons allow students to study at home. My cousin owns three orange bicycles. Classroom lessons also help students practise teamwork.",
+    "before": null,
+    "after": {
+      "source": "local_model",
+      "prompt_version": "semantic-spans-v3-conservative-localization",
+      "annotations": [
+        {
+          "start": 58,
+          "end": 62,
+          "quote": "owns",
+          "category": "improvement",
+          "error_type": "none",
+          "reason": "The phrase is grammatically correct but lacks clarity. It could be rephrased to better convey the intended meaning.",
+          "suggestion": "has",
+          "note": "The phrase is grammatically correct but lacks clarity. It could be rephrased to better convey the intended meaning.；建议：has",
+          "source_quote": "My cousin owns three orange bicycles."
+        }
+      ],
+      "notes": [],
+      "chunks": [
+        {
+          "index": 0,
+          "start": 0,
+          "end": 141,
+          "attempts": [
+            {
+              "stage": "proofread",
+              "raw_output": "{\"corrected_text\": \"Online lessons allow students to study at home. My cousin owns three orange bicycles. Classroom lessons also help students practice teamwork.\"}",
+              "metrics": {
+                "generation_seconds": 8.005225999979302,
+                "input_tokens": 62,
+                "output_tokens": 32,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 3,
+                  "prompt_n": 59,
+                  "prompt_ms": 341.053,
+                  "prompt_per_token_ms": 5.780559322033898,
+                  "prompt_per_second": 172.99364028464785,
+                  "predicted_n": 32,
+                  "predicted_ms": 7645.304,
+                  "predicted_per_token_ms": 246.62270967741935,
+                  "predicted_per_second": 4.054776631511317
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            },
+            {
+              "stage": "style",
+              "raw_output": "{\"annotations\": [{\"quote\": \"Online lessons allow students to study at home.\", \"kind\": \"strength\", \"reason\": \"This phrase effectively highlights the convenience and flexibility of online learning, making it a strong opening statement.\", \"suggestion\": \"\"}, {\"quote\": \"My cousin owns three orange bicycles.\", \"kind\": \"improvement\", \"reason\": \"The phrase is grammatically correct but lacks clarity. It could be rephrased to better convey the intended meaning.\", \"suggestion\": \"My cousin has three orange bicycles.\"}]}",
+              "metrics": {
+                "generation_seconds": 28.013323099992704,
+                "input_tokens": 278,
+                "output_tokens": 113,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 245,
+                  "prompt_n": 33,
+                  "prompt_ms": 347.083,
+                  "prompt_per_token_ms": 10.517666666666667,
+                  "prompt_per_second": 95.07812252400723,
+                  "predicted_n": 113,
+                  "predicted_ms": 27643.515,
+                  "predicted_per_token_ms": 246.81709821428572,
+                  "predicted_per_second": 4.051583165165502
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "rejected": [
+        {
+          "chunk": 0,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "practise",
+          "suggestion": "practice"
+        },
+        {
+          "chunk": 0,
+          "stage": "style",
+          "item": {
+            "quote": "Online lessons allow students to study at home.",
+            "kind": "strength",
+            "reason": "This phrase effectively highlights the convenience and flexibility of online learning, making it a strong opening statement.",
+            "suggestion": ""
+          },
+          "reason": "没有足够明确的连接或修辞短语依据，不为普通句子凑亮点"
+        }
+      ],
+      "completed_chunks": 1,
+      "reviewed_characters": 141,
+      "correction_source": "annotation_proofread",
+      "proofread_calls": 1,
+      "style_calls": 1,
+      "spelling_dictionary_available": true,
+      "total_chunks": 1,
+      "colored_characters": 4,
+      "status": "success",
+      "generation_seconds": 36.02903020000667
+    }
+  },
+  "repeated_word": {
+    "essay": "They have books. Every teacher have books. They likes reading because books open the door to knowledge.",
+    "before": null,
+    "after": {
+      "source": "local_model",
+      "prompt_version": "semantic-spans-v3-conservative-localization",
+      "annotations": [
+        {
+          "start": 31,
+          "end": 35,
+          "quote": "have",
+          "category": "error",
+          "error_type": "grammar",
+          "reason": "主语与动词的单复数形式不一致",
+          "suggestion": "has",
+          "note": "主语与动词的单复数形式不一致；建议：has",
+          "verification": "local_grammar_rule"
+        },
+        {
+          "start": 48,
+          "end": 53,
+          "quote": "likes",
+          "category": "error",
+          "error_type": "grammar",
+          "reason": "复数或you/we/they作主语时，此处不使用第三人称单数词尾",
+          "suggestion": "like",
+          "note": "复数或you/we/they作主语时，此处不使用第三人称单数词尾；建议：like",
+          "verification": "local_grammar_rule"
+        },
+        {
+          "start": 62,
+          "end": 69,
+          "quote": "because",
+          "category": "strength",
+          "error_type": "none",
+          "reason": "This phrase is effective because it clearly links reading with the acquisition of knowledge, making the connection between the two ideas explicit.",
+          "suggestion": "",
+          "note": "This phrase is effective because it clearly links reading with the acquisition of knowledge, making the connection between the two ideas explicit.",
+          "source_quote": "They likes reading because books open the door to knowledge."
+        }
+      ],
+      "notes": [],
+      "chunks": [
+        {
+          "index": 0,
+          "start": 0,
+          "end": 103,
+          "attempts": [
+            {
+              "stage": "proofread",
+              "raw_output": "{\"corrected_text\": \"They have books. Every teacher has books. They like reading because books open the door to knowledge.\"}",
+              "metrics": {
+                "generation_seconds": 6.926705099991523,
+                "input_tokens": 57,
+                "output_tokens": 28,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 28,
+                  "prompt_n": 29,
+                  "prompt_ms": 268.357,
+                  "prompt_per_token_ms": 9.253689655172415,
+                  "prompt_per_second": 108.06500296247162,
+                  "predicted_n": 28,
+                  "predicted_ms": 6618.13,
+                  "predicted_per_token_ms": 245.11592592592592,
+                  "predicted_per_second": 4.079702272394165
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            },
+            {
+              "stage": "style",
+              "raw_output": "{\"annotations\": [{\"quote\": \"They have books.\", \"kind\": \"strength\", \"reason\": \"This phrase is effective because it sets up the context for the discussion about reading and knowledge.\", \"suggestion\": \"\"}, {\"quote\": \"Every teacher have books.\", \"kind\": \"improvement\", \"reason\": \"The phrase 'Every teacher have books' is grammatically incorrect. It should be 'Every teacher has books' to match the subject-verb agreement.\", \"suggestion\": \"Every teacher has books\"}, {\"quote\": \"They likes reading because books open the door to knowledge.\", \"kind\": \"strength\", \"reason\": \"This phrase is effective because it clearly links reading with the acquisition of knowledge, making the connection between the two ideas explicit.\", \"suggestion\": \"\"}]}",
+              "metrics": {
+                "generation_seconds": 40.362043100001756,
+                "input_tokens": 273,
+                "output_tokens": 163,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 244,
+                  "prompt_n": 29,
+                  "prompt_ms": 270.881,
+                  "prompt_per_token_ms": 9.340724137931034,
+                  "prompt_per_second": 107.05808085469266,
+                  "predicted_n": 163,
+                  "predicted_ms": 40073.405,
+                  "predicted_per_token_ms": 247.3666975308642,
+                  "predicted_per_second": 4.04258135788561
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "rejected": [
+        {
+          "chunk": 0,
+          "stage": "style",
+          "item": {
+            "quote": "They have books.",
+            "kind": "strength",
+            "reason": "This phrase is effective because it sets up the context for the discussion about reading and knowledge.",
+            "suggestion": ""
+          },
+          "reason": "没有足够明确的连接或修辞短语依据，不为普通句子凑亮点"
+        },
+        {
+          "chunk": 0,
+          "stage": "style",
+          "item": {
+            "quote": "Every teacher have books.",
+            "kind": "improvement",
+            "reason": "The phrase 'Every teacher have books' is grammatically incorrect. It should be 'Every teacher has books' to match the subject-verb agreement.",
+            "suggestion": "Every teacher has books"
+          },
+          "reason": "可选建议混入未经核验的错误或词频判断，不用于上色"
+        }
+      ],
+      "completed_chunks": 1,
+      "reviewed_characters": 103,
+      "correction_source": "annotation_proofread",
+      "proofread_calls": 1,
+      "style_calls": 1,
+      "spelling_dictionary_available": true,
+      "total_chunks": 1,
+      "colored_characters": 16,
+      "status": "success",
+      "generation_seconds": 47.301364999992074
+    }
+  },
+  "repository_500": {
+    "essay": "Why do we need to seek guidance from experts and authorities about life's important matters? Why can't we make our own decisions? It's because the adults knows what's best for their kids and they been through everything that we are experiencing right now as a teenagers. Or is it because they would like to keep us safe and make good life choices in the future? But, I think we should make our own decisions because we know what's best for us, we can learn from our mistake, and we want to be more independent.\n\nFirst, when we do something bad and get in trouble for it, we know not to do it next time. For example, I had a friend and she decided to go to a party and I told her not to go because it's always a fight. Well she went and ended up getting hit in her face. I tried and warned her but she make her own decisions and I wanted her to make her own decisions so I let her go. Now she doesn't go to parties anymore.\n\nThen, we know what's best for us. If we know something we're doing is wrong but everybody is doing it too, then we will do it just so they wouldn't make fun of us or we want to be \"cool\". But, I only do it one time, while other people keep on doing it. For example, when we choose the wrong groups of friends to hang out with. Knowing they are bad but sometimes they bring out the other side of you that nobody have seen or they get you in trouble just so you can fit into the group. Then you wonder why you even became friends with them in the first place.\n\nLast, we don't listen our parents or any adults telling us what's right and what's wrong. we would want to figure things out by ourselves and be more independent.\n\nWe know when they telling us that we shouldn't do certain stuff because they did it before when they were younger. But we know what we're doing ( well at least some of us know). Sometime we don't tell our parents what's going on at school or on social media but somehow they find out whats going on with us. We sometimes try to hide the problem and solve it our selves but it doesn't go well.\n\nIn conclusion, teenagers today will want to do everything and not listening to the adults. When we get older and start to understand why we did all those crazy and nonsense stuff in high school or middle school, like fighting (knowing it's not going to solve the problem), making fun of other people (knowing that's not how we would like to be treated), and smoking (knowing it's bad for our lungs). We just wanted to be like everybody else\". But,\n\nat the end of the day we learn from our mistake and become a better person in life. ",
+    "before": null,
+    "after": {
+      "source": "local_model",
+      "prompt_version": "semantic-spans-v3-conservative-localization",
+      "annotations": [
+        {
+          "start": 444,
+          "end": 473,
+          "quote": "we can learn from our mistake",
+          "category": "improvement",
+          "error_type": "none",
+          "reason": "this phrase could be improved by adding a specific example or explanation to make it more concrete",
+          "suggestion": "for instance, we can learn from our mistakes by reflecting on past experiences",
+          "note": "this phrase could be improved by adding a specific example or explanation to make it more concrete；建议：for instance, we can learn from our mistakes by reflecting on past experiences",
+          "source_quote": "we can learn from our mistake"
+        }
+      ],
+      "notes": [
+        {
+          "start": 668,
+          "end": 716,
+          "quote": "I told her not to go because it's always a fight",
+          "category": "improvement",
+          "error_type": "none",
+          "reason": "this phrase could be improved by adding a specific reason or explanation to make it more clear",
+          "suggestion": "for example, I told her not to go because it's often associated with conflicts and negative experiences",
+          "note": "this phrase could be improved by adding a specific reason or explanation to make it more clear；建议：for example, I told her not to go because it's often associated with conflicts and negative experiences",
+          "source_quote": "I told her not to go because it's always a fight",
+          "display_reason": "短语长度或可选标注密度超过上限，仅列出建议"
+        },
+        {
+          "start": 1573,
+          "end": 1644,
+          "quote": "we would want to figure things out by ourselves and be more independent",
+          "category": "improvement",
+          "error_type": "none",
+          "reason": "this phrase could be improved for clarity or flow",
+          "suggestion": "we prefer to solve problems on our own and seek independence",
+          "note": "this phrase could be improved for clarity or flow；建议：we prefer to solve problems on our own and seek independence",
+          "source_quote": "we would want to figure things out by ourselves and be more independent",
+          "display_reason": "短语长度或可选标注密度超过上限，仅列出建议"
+        },
+        {
+          "start": 1766,
+          "end": 1823,
+          "quote": "we know what we're doing ( well at least some of us know)",
+          "category": "improvement",
+          "error_type": "none",
+          "reason": "this phrase could be improved for clarity or flow",
+          "suggestion": "we understand what we are doing (at least some of us do)",
+          "note": "this phrase could be improved for clarity or flow；建议：we understand what we are doing (at least some of us do)",
+          "source_quote": "we know what we're doing ( well at least some of us know)",
+          "display_reason": "短语长度或可选标注密度超过上限，仅列出建议"
+        },
+        {
+          "start": 2056,
+          "end": 2130,
+          "quote": "teenagers today will want to do everything and not listening to the adults",
+          "category": "improvement",
+          "error_type": "none",
+          "reason": "这句话表达不够清晰，建议改为更明确的表达方式",
+          "suggestion": "青少年们希望做一切事情，但不听从成年人的建议",
+          "note": "这句话表达不够清晰，建议改为更明确的表达方式；建议：青少年们希望做一切事情，但不听从成年人的建议",
+          "source_quote": "teenagers today will want to do everything and not listening to the adults",
+          "display_reason": "短语长度或可选标注密度超过上限，仅列出建议"
+        }
+      ],
+      "chunks": [
+        {
+          "index": 0,
+          "start": 0,
+          "end": 958,
+          "attempts": [
+            {
+              "stage": "proofread",
+              "raw_output": "{\"corrected_text\": \"Why do we need to seek guidance from experts and authorities about life's important matters? Why can't we make our own decisions? It's because the adults know what's best for their kids and they have been through everything that we are experiencing right now as teenagers. Or is it because they want to keep us safe and make good life choices in the future? But, I think we should make our own decisions because we know what's best for us, we can learn from our mistakes, and we want to be more independent.\\n\\nFirst, when we do something bad and get into trouble for it, we know not to do it again. For example, I had a friend and she decided to go to a party and I told her not to go because it's always a fight. Well, she went and ended up getting hit in the face. I tried and warned her but she made her own decisions and I wanted her to make her own decisions so I let her go. Now she doesn't go to parties anymore.\\n\\nThen, we know what's best for us.\"}",
+              "metrics": {
+                "generation_seconds": 56.401172299985774,
+                "input_tokens": 258,
+                "output_tokens": 227,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 28,
+                  "prompt_n": 230,
+                  "prompt_ms": 365.063,
+                  "prompt_per_token_ms": 1.5872304347826087,
+                  "prompt_per_second": 630.0282417007476,
+                  "predicted_n": 227,
+                  "predicted_ms": 56010.781,
+                  "predicted_per_token_ms": 247.83531415929204,
+                  "predicted_per_second": 4.034937488195353
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            },
+            {
+              "stage": "style",
+              "raw_output": "{\"annotations\":[{\"quote\":\"we know what's best for us\",\"kind\":\"strength\",\"reason\":\"this phrase is effective because it highlights the importance of self-awareness and personal judgment in decision-making\",\"suggestion\":\"\"},{\"quote\":\"we can learn from our mistake\",\"kind\":\"improvement\",\"reason\":\"this phrase could be improved by adding a specific example or explanation to make it more concrete\",\"suggestion\":\"for instance, we can learn from our mistakes by reflecting on past experiences\"},{\"quote\":\"we want to be more independent\",\"kind\":\"strength\",\"reason\":\"this phrase is effective because it emphasizes the desire for autonomy and self-reliance in decision-making\",\"suggestion\":\"\"},{\"quote\":\"I told her not to go because it's always a fight\",\"kind\":\"improvement\",\"reason\":\"this phrase could be improved by adding a specific reason or explanation to make it more clear\",\"suggestion\":\"for example, I told her not to go because it's often associated with conflicts and negative experiences\"}]}",
+              "metrics": {
+                "generation_seconds": 39.68232279998483,
+                "input_tokens": 474,
+                "output_tokens": 201,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 244,
+                  "prompt_n": 230,
+                  "prompt_ms": 362.346,
+                  "prompt_per_token_ms": 1.5754173913043479,
+                  "prompt_per_second": 634.7524189586749,
+                  "predicted_n": 201,
+                  "predicted_ms": 39234.629,
+                  "predicted_per_token_ms": 196.173145,
+                  "predicted_per_second": 5.097537687943984
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "start": 958,
+          "end": 2041,
+          "attempts": [
+            {
+              "stage": "proofread",
+              "raw_output": "{\"corrected_text\": \"If we know something we're doing is wrong, but everyone else is doing it too, then we will do it just so they wouldn't make fun of us or we want to be \\\"cool\\\". But, I only do it once, while other people keep on doing it. For example, when we choose the wrong groups of friends to hang out with. Knowing that they are bad, but sometimes they bring out the other side of you that nobody has seen or they get you in trouble just so you can fit into the group. Then you wonder why you even became friends with them in the first place.\\n\\nLast, we don't listen our parents or any adults telling us what's right and what's wrong. We would want to figure things out by ourselves and be more independent.\\n\\nWe know when they tell us that we shouldn't do certain stuff because they did it before when they were younger. But we know what we're doing (well, at least some of us know). Sometimes we don't tell our parents what's going on at school or on social media but somehow they find out what's going on with us. We sometimes try to hide the problem and solve it ourselves, but it doesn't go well.\\n\\n\"}",
+              "metrics": {
+                "generation_seconds": 34.384373800014146,
+                "input_tokens": 286,
+                "output_tokens": 260,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 3,
+                  "prompt_n": 283,
+                  "prompt_ms": 343.457,
+                  "prompt_per_token_ms": 1.2136289752650176,
+                  "prompt_per_second": 823.9750536457257,
+                  "predicted_n": 260,
+                  "predicted_ms": 33962.47,
+                  "predicted_per_token_ms": 131.1292277992278,
+                  "predicted_per_second": 7.62606488868448
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            },
+            {
+              "stage": "style",
+              "raw_output": "{\"annotations\":[{\"quote\":\"we know when they telling us that we shouldn't do certain stuff because they did it before when they were younger\",\"kind\":\"strength\",\"reason\":\"this phrase effectively conveys the idea of learned behavior and its influence on current decisions\",\"suggestion\":\"\"},{\"quote\":\"we would want to figure things out by ourselves and be more independent\",\"kind\":\"improvement\",\"reason\":\"this phrase could be improved for clarity or flow\",\"suggestion\":\"we prefer to solve problems on our own and seek independence\"},{\"quote\":\"we sometimes try to hide the problem and solve it our selves but it doesn't go well\",\"kind\":\"strength\",\"reason\":\"this phrase effectively conveys the frustration of trying to handle issues alone\",\"suggestion\":\"\"},{\"quote\":\"we know what we're doing ( well at least some of us know)\",\"kind\":\"improvement\",\"reason\":\"this phrase could be improved for clarity or flow\",\"suggestion\":\"we understand what we are doing (at least some of us do)\"}]}",
+              "metrics": {
+                "generation_seconds": 27.385691800009226,
+                "input_tokens": 502,
+                "output_tokens": 204,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 244,
+                  "prompt_n": 258,
+                  "prompt_ms": 297.637,
+                  "prompt_per_token_ms": 1.1536317829457365,
+                  "prompt_per_second": 866.8277129523548,
+                  "predicted_n": 204,
+                  "predicted_ms": 27037.975,
+                  "predicted_per_token_ms": 133.1919950738916,
+                  "predicted_per_second": 7.507958713624078
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "start": 2041,
+          "end": 2574,
+          "attempts": [
+            {
+              "stage": "proofread",
+              "raw_output": "{\"corrected_text\": \"In conclusion, teenagers today will want to do everything and not listen to the adults. When we get older and start to understand why we did all those crazy and nonsense stuff in high school or middle school, like fighting (knowing it's not going to solve the problem), making fun of other people (knowing that's not how we would like to be treated), and smoking (knowing it's bad for our lungs). We just wanted to be like everybody else\\\". But,\\n\\nAt the end of the day, we learn from our mistakes and become a better person in life.\"}",
+              "metrics": {
+                "generation_seconds": 16.62399190000724,
+                "input_tokens": 157,
+                "output_tokens": 128,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 3,
+                  "prompt_n": 154,
+                  "prompt_ms": 202.237,
+                  "prompt_per_token_ms": 1.3132272727272727,
+                  "prompt_per_second": 761.4828147173861,
+                  "predicted_n": 128,
+                  "predicted_ms": 16357.381,
+                  "predicted_per_token_ms": 128.79827559055119,
+                  "predicted_per_second": 7.764079102883279
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            },
+            {
+              "stage": "style",
+              "raw_output": "{\"annotations\": [{\"quote\": \"teenagers today will want to do everything and not listening to the adults\", \"kind\": \"improvement\", \"reason\": \"这句话表达不够清晰，建议改为更明确的表达方式\", \"suggestion\": \"青少年们希望做一切事情，但不听从成年人的建议\"}]}",
+              "metrics": {
+                "generation_seconds": 9.171114299999317,
+                "input_tokens": 373,
+                "output_tokens": 69,
+                "hit_output_limit": false,
+                "stopped_early": false,
+                "native_timings": {
+                  "cache_n": 244,
+                  "prompt_n": 129,
+                  "prompt_ms": 195.91,
+                  "prompt_per_token_ms": 1.5186821705426357,
+                  "prompt_per_second": 658.4656219692716,
+                  "predicted_n": 69,
+                  "predicted_ms": 8935.499,
+                  "predicted_per_token_ms": 131.40439705882352,
+                  "predicted_per_second": 7.610095418286097
+                },
+                "native_stop_type": "eos",
+                "inference_engine": "llama_cpp_vulkan",
+                "weight_precision": "BF16"
+              }
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "rejected": [
+        {
+          "chunk": 0,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "knows",
+          "suggestion": "know"
+        },
+        {
+          "chunk": 0,
+          "stage": "proofread",
+          "reason": "插入改写未通过保守语法规则",
+          "original": "",
+          "suggestion": "have"
+        },
+        {
+          "chunk": 0,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "a",
+          "suggestion": ""
+        },
+        {
+          "chunk": 0,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "would like",
+          "suggestion": "want"
+        },
+        {
+          "chunk": 0,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "mistake",
+          "suggestion": "mistakes"
+        },
+        {
+          "chunk": 0,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "in",
+          "suggestion": "into"
+        },
+        {
+          "chunk": 0,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "next time",
+          "suggestion": "again"
+        },
+        {
+          "chunk": 0,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "her",
+          "suggestion": "the"
+        },
+        {
+          "chunk": 0,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "make",
+          "suggestion": "made"
+        },
+        {
+          "chunk": 0,
+          "stage": "style",
+          "item": {
+            "quote": "we know what's best for us",
+            "kind": "strength",
+            "reason": "this phrase is effective because it highlights the importance of self-awareness and personal judgment in decision-making",
+            "suggestion": ""
+          },
+          "reason": "引用不存在或重复，无法唯一定位"
+        },
+        {
+          "chunk": 0,
+          "stage": "style",
+          "item": {
+            "quote": "we want to be more independent",
+            "kind": "strength",
+            "reason": "this phrase is effective because it emphasizes the desire for autonomy and self-reliance in decision-making",
+            "suggestion": ""
+          },
+          "reason": "没有足够明确的连接或修辞短语依据，不为普通句子凑亮点"
+        },
+        {
+          "chunk": 1,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "everybody",
+          "suggestion": "everyone else"
+        },
+        {
+          "chunk": 1,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "one time",
+          "suggestion": "once"
+        },
+        {
+          "chunk": 1,
+          "stage": "proofread",
+          "reason": "插入改写未通过保守语法规则",
+          "original": "",
+          "suggestion": "that"
+        },
+        {
+          "chunk": 1,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "have",
+          "suggestion": "has"
+        },
+        {
+          "chunk": 1,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "telling",
+          "suggestion": "tell"
+        },
+        {
+          "chunk": 1,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "Sometime",
+          "suggestion": "Sometimes"
+        },
+        {
+          "chunk": 1,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "whats",
+          "suggestion": "what's"
+        },
+        {
+          "chunk": 1,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "our selves",
+          "suggestion": "ourselves"
+        },
+        {
+          "chunk": 1,
+          "stage": "style",
+          "item": {
+            "quote": "we know when they telling us that we shouldn't do certain stuff because they did it before when they were younger",
+            "kind": "strength",
+            "reason": "this phrase effectively conveys the idea of learned behavior and its influence on current decisions",
+            "suggestion": ""
+          },
+          "reason": "引用不存在或重复，无法唯一定位"
+        },
+        {
+          "chunk": 1,
+          "stage": "style",
+          "item": {
+            "quote": "we sometimes try to hide the problem and solve it our selves but it doesn't go well",
+            "kind": "strength",
+            "reason": "this phrase effectively conveys the frustration of trying to handle issues alone",
+            "suggestion": ""
+          },
+          "reason": "引用不存在或重复，无法唯一定位"
+        },
+        {
+          "chunk": 2,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "listening",
+          "suggestion": "listen"
+        },
+        {
+          "chunk": 2,
+          "stage": "proofread",
+          "reason": "未通过明确拼写/语法规则，可能是润色、改写或不确定变化，不标红",
+          "original": "mistake",
+          "suggestion": "mistakes"
+        }
+      ],
+      "completed_chunks": 3,
+      "reviewed_characters": 2574,
+      "correction_source": "annotation_proofread",
+      "proofread_calls": 3,
+      "style_calls": 3,
+      "spelling_dictionary_available": true,
+      "total_chunks": 3,
+      "colored_characters": 29,
+      "status": "success",
+      "generation_seconds": 183.75895590000437
+    }
+  }
+}

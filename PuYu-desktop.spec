@@ -8,7 +8,8 @@ for package in ("gradio", "gradio_client", "safehttpx", "huggingface_hub", "toke
     datas += collect_data_files(package)
 for package in ("gradio", "gradio_client", "huggingface-hub", "pydantic", "pydantic-core", "transformers", "peft", "accelerate", "torch", "pywebview"):
     datas += copy_metadata(package)
-for name in ("web/style.css", "data/mock/examples.json", "evaluation/human/rubric.md", "configs/web_model.json", "desktop/icon.ico"):
+for name in ("web/style.css", "data/mock/examples.json", "evaluation/human/rubric.md", "configs/web_model.json", "desktop/icon.ico",
+             "inference/resources/en-spelling.json.gz", "inference/resources/pyspellchecker-LICENSE.txt", "inference/resources/spelling-source.json"):
     path = project / name
     datas.append((str(path), str(path.parent.relative_to(project))))
 

@@ -1,0 +1,11 @@
+{
+  "exe_sha256": "9CF23EEA4108CD59E0F82488D48F993F5147D730B401157C3F41F3FFF09DECF4",
+  "tests_total": 210,
+  "seven_case_model_test": "passed",
+  "correction_reused": true,
+  "passed": 202,
+  "annotation_version": "v3-conservative-localization",
+  "skipped": 8,
+  "desktop_passed": true,
+  "latest_full_gpu_test": "passed"
+}
